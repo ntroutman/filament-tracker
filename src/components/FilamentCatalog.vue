@@ -139,7 +139,7 @@
             class="elevation-1"
           >
             <template v-slot:item.date="{ item }">
-              {{ new Date(item.date).toLocaleDateString() }}
+              {{ formatDate(item.date) }}
             </template>
             <template v-slot:item.price="{ item }">
               ${{ item.price.toFixed(2) }}
@@ -459,6 +459,12 @@ function deletePurchase() {
     detailsData.value.purchases = [...updatedFilament.purchases]
   }
   showDeletePurchaseDialog.value = false
+}
+
+function formatDate(dateString) {
+  // Parse date string directly to avoid timezone issues
+  const [year, month, day] = dateString.split('-')
+  return new Date(year, month - 1, day).toLocaleDateString()
 }
 
 </script>

@@ -32,7 +32,7 @@ export const store = reactive({
         filament.purchases = []
       }
 
-      filament.purchases.push({ id: purchaseId, date, rolls: Number(rolls), price: Number(price) })
+      filament.purchases.push({ id: purchaseId, date: date, rolls: Number(rolls), price: Number(price) })
       saveToStorage()
       return purchaseId
     }
