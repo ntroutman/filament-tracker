@@ -75,8 +75,9 @@
       </template>
       
       <template v-slot:item.actions="{ item }">
-        <v-btn @click="openDetailsDialog(item)" icon="mdi-eye" size="xsmall" variant="plain" class="mr-2" />
-        <v-btn @click="confirmDelete(item)" icon="mdi-delete" size="xsmall" variant="plain" color="error" />
+        <button-with-tool-tip @click="openDetailsDialog(item)" tip="Details" icon="mdi-eye" size="xsmall" variant="plain" class="mr-2" />
+        <button-with-tool-tip @click="confirmDelete(item)" tip="Delete" icon="mdi-delete" size="xsmall" variant="plain" color="error" />
+        <button-with-tool-tip @click="openPurchaseDialog(item)" tip="Add Purchase" icon="mdi-plus" size="xsmall" variant="plain" color="primary" />
       </template>
     </v-data-table>
 
@@ -125,7 +126,7 @@
           <v-divider class="my-4"></v-divider>
           <div class="d-flex justify-space-between align-center mb-3">
             <h3>Purchase History</h3>
-            <v-btn @click="openPurchaseDialog" color="primary" size="small">
+            <v-btn @click="openPurchaseDialog(detailsData)" color="primary" size="small">
               <v-icon left>mdi-plus</v-icon>
               Add Purchase
             </v-btn>
@@ -264,6 +265,7 @@
 <script setup>
 import {computed, ref} from 'vue'
 import {store} from '../stores/filamentStore.js'
+import ButtonWithToolTip from "@/components/ButtonWithToolTip.vue";
 
 const brand = ref('')
 const type = ref('')
@@ -418,8 +420,8 @@ function deleteFilament() {
   showDeleteDialog.value = false
 }
 
-function openPurchaseDialog() {
-  const filament = store.getFilamentById(detailsData.value.id)
+function openPurchaseDialog(item) {
+  const filament = store.getFilamentById(item.id)
   purchaseData.value = {
     filament,
     date: new Date().toISOString().split('T')[0],
