@@ -68,12 +68,6 @@
         </div>
       </template>
       
-      <template v-slot:item.rolls="{ item }">
-        <div>
-          {{ item.purchases.map(p => p.rolls).reduce((a, v) => a + v, 0) }}
-        </div>
-      </template>
-      
       <template v-slot:item.actions="{ item }">
         <button-with-tool-tip @click="openDetailsDialog(item)" tip="Details" icon="mdi-eye" size="xsmall" variant="plain" class="mr-2" />
         <button-with-tool-tip @click="confirmDelete(item)" tip="Delete" icon="mdi-delete" size="xsmall" variant="plain" color="error" />
@@ -321,7 +315,7 @@ const headers = [
   {title: 'Brand', key: 'brand'},
   {title: 'Type', key: 'type'},
   {title: 'Color', key: 'color', sortable: true},
-  {title: 'Rolls', key: 'rolls', sortable: false},
+  {title: 'Rolls', key: 'totalRolls', sortable: true},
   {title: 'Actions', key: 'actions', sortable: false}
 ]
 
@@ -340,7 +334,11 @@ const filteredFilaments = computed(() => {
     filtered = filtered.filter(entry => entry.color.toLowerCase().includes(color.value.toLowerCase()))
   }
 
-  return filtered
+  // Add computed totalRolls property for sorting
+  return filtered.map(filament => ({
+    ...filament,
+    totalRolls: filament.purchases?.reduce((sum, p) => sum + p.rolls, 0) || 0
+  }))
 })
 
 const uniqueBrands = computed(() => 
