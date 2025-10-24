@@ -71,6 +71,17 @@ export const store = reactive({
     return sampleId
   },
   
+  editFlushData(sampleId, fromId, toId, volume, retraction) {
+    const flushEntry = this.flushData.find(f => f.sampleId === sampleId)
+    if (flushEntry) {
+      flushEntry.fromId = fromId
+      flushEntry.toId = toId
+      flushEntry.volume = Number(volume)
+      flushEntry.retraction = retraction
+      saveToStorage()
+    }
+  },
+  
   getFilamentById(id) {
     return this.filaments.find(f => f.id === id)
   },
