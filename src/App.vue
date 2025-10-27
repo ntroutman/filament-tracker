@@ -26,6 +26,7 @@
           <v-tab value="catalog">Filament Catalog</v-tab>
           <v-tab value="entry">Flush Volumes</v-tab>
           <v-tab value="pivot">Flush Table</v-tab>
+          <v-tab value="purchases">Purchases</v-tab>
         </v-tabs>
         
         <v-window v-model="currentView">
@@ -37,6 +38,9 @@
           </v-window-item>
           <v-window-item value="pivot">
             <PivotTable />
+          </v-window-item>
+          <v-window-item value="purchases">
+            <PurchaseSummary />
           </v-window-item>
         </v-window>
       </v-container>
@@ -50,6 +54,7 @@ import { store } from './stores/filamentStore.js'
 import FilamentCatalog from './components/FilamentCatalog.vue'
 import FlushEntry from './components/FlushEntry.vue'
 import PivotTable from './components/PivotTable.vue'
+import PurchaseSummary from './components/PurchaseSummary.vue'
 
 const currentView = ref('catalog')
 const csvInput = ref(null)
