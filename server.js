@@ -57,6 +57,6 @@ app.get('/{*path}', (req, res) => {
   res.sendFile(join(__dirname, 'dist', 'index.html'))
 })
 
-app.listen(3001, () => {
-  console.log('Server running on http://localhost:3001')
+app.listen(53721, () => {
+  console.log('Server running on http://localhost:53721')
 })

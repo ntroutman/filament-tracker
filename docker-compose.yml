@@ -2,7 +2,7 @@ services:
   app:
     build: .
     ports:
-      - "3001:3001"
+      - "53721:53721"
     volumes:
       - ./data:/app/data
     restart: always
