@@ -9,10 +9,14 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "db": "node server.js"
   },
   "dependencies": {
     "@mdi/font": "^7.4.47",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "level": "^10.0.0",
     "vue": "^3.5.22",
     "vuetify": "^3.10.5"
   },
