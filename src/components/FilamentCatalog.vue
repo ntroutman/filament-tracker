@@ -12,6 +12,7 @@
                   :items="uniqueBrands"
                   label="Brand (e.g., Bambu, Elegoo)"
                   required
+                  autocomplete="off"
               ></v-combobox>
             </v-col>
             <v-col cols="12" md="3">
@@ -20,6 +21,7 @@
                   :items="uniqueTypes"
                   label="Type (e.g., PLA Basic, PETG)"
                   required
+                  autocomplete="off"
               ></v-combobox>
             </v-col>
             <v-col cols="12" md="3">
@@ -28,6 +30,7 @@
                   :items="uniqueColors"
                   label="Color"
                   required
+                  autocomplete="off"
               ></v-combobox>
             </v-col>
             <v-col cols="12" md="3">
