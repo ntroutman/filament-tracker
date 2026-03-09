@@ -42,7 +42,7 @@
               ></v-text-field>
             </v-col>
           </v-row>
-          <v-btn type="submit" color="primary">Add Filament</v-btn>
+          <v-btn type="submit" color="primary" :disabled="!brand || !type || !color">Add Filament</v-btn>
         </v-form>
       </v-card-text>
     </v-card>
@@ -352,6 +352,7 @@ const uniqueColors = computed(() =>
 )
 
 function addFilament() {
+  if (!brand.value || !type.value || !color.value) return
   const filamentId = store.addFilament(brand.value, type.value, color.value, hexColor.value)
   brand.value = type.value = color.value = ''
   hexColor.value = '#000000'
