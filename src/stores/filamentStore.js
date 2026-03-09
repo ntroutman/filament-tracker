@@ -1,13 +1,27 @@
 import { reactive } from 'vue'
 
-const STORAGE_KEY = 'filament-data'
+const API_BASE = '/api'
 
-function saveToStorage() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify({
-    filaments: store.filaments,
-    flushData: store.flushData,
-    nextSampleId: store.nextSampleId
-  }))
+async function saveToStorage() {
+  try {
+    await fetch(`${API_BASE}/filaments`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ value: store.filaments })
+    })
+    await fetch(`${API_BASE}/flushData`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ value: store.flushData })
+    })
+    await fetch(`${API_BASE}/nextSampleId`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ value: store.nextSampleId })
+    })
+  } catch (error) {
+    console.error('Failed to save to database:', error)
+  }
 }
 
 export const store = reactive({
@@ -35,6 +49,19 @@ export const store = reactive({
       filament.purchases.push({ id: purchaseId, date: date, rolls: Number(rolls), price: Number(price) })
       saveToStorage()
       return purchaseId
+    }
+  },
+  
+  editPurchase(filamentId, purchaseId, date, rolls, price) {
+    const filament = this.getFilamentById(filamentId)
+    if (filament && filament.purchases) {
+      const purchase = filament.purchases.find(p => p.id === purchaseId)
+      if (purchase) {
+        purchase.date = date
+        purchase.rolls = Number(rolls)
+        purchase.price = Number(price)
+        saveToStorage()
+      }
     }
   },
   
@@ -251,22 +278,37 @@ export const store = reactive({
 })
 
 // Load saved data on startup
-const savedData = localStorage.getItem(STORAGE_KEY)
-if (savedData) {
-  const { filaments, flushData, nextSampleId } = JSON.parse(savedData)
-  
-  // Migrate filaments to add purchases array if missing
-  const migratedFilaments = (filaments || []).map(filament => ({
-    ...filament,
-    purchases: filament.purchases || []
-  }))
-  
-  store.filaments.push(...migratedFilaments)
-  store.flushData.push(...(flushData || []))
-  if (nextSampleId) store.nextSampleId = nextSampleId
-  
-  // Save migrated data back to localStorage
-  if (filaments && filaments.some(f => !f.purchases)) {
-    saveToStorage()
+async function loadData() {
+  try {
+    const [filamentsRes, flushDataRes, nextIdRes] = await Promise.all([
+      fetch(`${API_BASE}/filaments`),
+      fetch(`${API_BASE}/flushData`),
+      fetch(`${API_BASE}/nextSampleId`)
+    ])
+    
+    const filaments = await filamentsRes.json()
+    const flushData = await flushDataRes.json()
+    const nextSampleId = await nextIdRes.json()
+    
+    if (filaments.value) {
+      const migratedFilaments = filaments.value.map(filament => ({
+        ...filament,
+        purchases: filament.purchases || []
+      }))
+      store.filaments.push(...migratedFilaments)
+    }
+    
+    if (flushData.value) {
+      store.flushData.push(...flushData.value)
+    }
+    
+    if (nextSampleId.value) {
+      store.nextSampleId = nextSampleId.value
+    }
+  } catch (error) {
+    console.log('No existing data found, starting fresh')
   }
 }
+
+// Load data when store is created
+loadData()
