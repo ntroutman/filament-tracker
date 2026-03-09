@@ -134,15 +134,11 @@ function getFilamentDisplayName(filament) {
 
 function filamentFilter(itemText, queryText, item) {
   if (!queryText) return true
-  
+
   const query = new RegExp(queryText.toLowerCase().split(" ").join(".*"), "gi")
   const filament = item.raw || item
   const name = filament.brand.toLowerCase() + " " + filament.type.toLowerCase() + " " + filament.color.toLowerCase()
   return query.test(name)
-}
-
-function getFilamentSearchText(filament) {
-  return `${filament.brand} ${filament.type} ${filament.color}`
 }
 
 function getFlushVolumeValue(fromId, toId) {

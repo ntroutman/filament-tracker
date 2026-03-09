@@ -71,26 +71,15 @@
       No purchases recorded yet.
     </v-alert>
     
-    <!-- Delete Purchase Confirmation Dialog -->
-    <v-dialog v-model="showDeleteDialog" max-width="400px">
-      <v-card>
-        <v-card-title>Confirm Delete Purchase</v-card-title>
-        <v-card-text>
-          <p>Delete this purchase?</p>
-          <div v-if="deleteData.purchase" class="mb-2">
-            <FilamentSwatch :filament="deleteData.purchase.filament" />
-          </div>
-          <p><strong>Date:</strong> {{ deleteData.purchase ? formatDate(deleteData.purchase.date) : '' }}</p>
-          <p><strong>Rolls:</strong> {{ deleteData.purchase?.rolls }}</p>
-          <p><strong>Price:</strong> ${{ deleteData.purchase?.price.toFixed(2) }}</p>
-        </v-card-text>
-        <v-card-actions>
-          <v-spacer></v-spacer>
-          <v-btn @click="showDeleteDialog = false">Cancel</v-btn>
-          <v-btn @click="deletePurchase" color="error">Delete</v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+    <ConfirmDeleteDialog v-model="showDeleteDialog" title="Confirm Delete Purchase" @confirm="deletePurchase">
+      <p>Delete this purchase?</p>
+      <div v-if="deleteData.purchase" class="mb-2">
+        <FilamentSwatch :filament="deleteData.purchase.filament" />
+      </div>
+      <p><strong>Date:</strong> {{ deleteData.purchase ? formatDate(deleteData.purchase.date) : '' }}</p>
+      <p><strong>Rolls:</strong> {{ deleteData.purchase?.rolls }}</p>
+      <p><strong>Price:</strong> ${{ deleteData.purchase?.price.toFixed(2) }}</p>
+    </ConfirmDeleteDialog>
     
     <EditPurchaseDialog
       v-model="showEditDialog"
@@ -105,6 +94,8 @@ import { computed, ref } from 'vue'
 import { store } from '../stores/filamentStore.js'
 import FilamentSwatch from './FilamentSwatch.vue'
 import EditPurchaseDialog from './EditPurchaseDialog.vue'
+import ConfirmDeleteDialog from './ConfirmDeleteDialog.vue'
+import { formatDate } from '../composables/useFormatting.js'
 
 const showDeleteDialog = ref(false)
 const showEditDialog = ref(false)
@@ -168,11 +159,6 @@ const mostPurchasedFilament = computed(() => {
   console.log("mostPurchasedId:", mostPurchasedId, store.getFilamentById(mostPurchasedId))
   return store.getFilamentById(parseInt(mostPurchasedId) || mostPurchasedId)
 })
-
-function formatDate(dateString) {
-  const [year, month, day] = dateString.split('-')
-  return new Date(year, month - 1, day).toLocaleDateString()
-}
 
 function editPurchase(purchase) {
   editData.value = { purchase }

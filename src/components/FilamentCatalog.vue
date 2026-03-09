@@ -182,23 +182,12 @@
       </v-card>
     </v-dialog>
     
-    <!-- Delete Confirmation Dialog -->
-    <v-dialog v-model="showDeleteDialog" max-width="400px">
-      <v-card>
-        <v-card-title>Confirm Delete</v-card-title>
-        <v-card-text>
-          <p>Delete "{{ deleteData.filament?.brand }} {{ deleteData.filament?.type }} - {{ deleteData.filament?.color }}"?</p>
-          <p v-if="deleteData.flushCount > 0" class="text-warning">
-            This will also delete {{ deleteData.flushCount }} flush data entries.
-          </p>
-        </v-card-text>
-        <v-card-actions>
-          <v-spacer></v-spacer>
-          <v-btn @click="showDeleteDialog = false">Cancel</v-btn>
-          <v-btn @click="deleteFilament" color="error">Delete</v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+    <ConfirmDeleteDialog v-model="showDeleteDialog" title="Confirm Delete" @confirm="deleteFilament">
+      <p>Delete "{{ deleteData.filament?.brand }} {{ deleteData.filament?.type }} - {{ deleteData.filament?.color }}"?</p>
+      <p v-if="deleteData.flushCount > 0" class="text-warning">
+        This will also delete {{ deleteData.flushCount }} flush data entries.
+      </p>
+    </ConfirmDeleteDialog>
     
     <!-- Add Purchase Dialog -->
     <v-dialog v-model="showPurchaseDialog" max-width="400px">
@@ -242,23 +231,12 @@
       </v-card>
     </v-dialog>
     
-    <!-- Delete Purchase Confirmation Dialog -->
-    <v-dialog v-model="showDeletePurchaseDialog" max-width="400px">
-      <v-card>
-        <v-card-title>Confirm Delete Purchase</v-card-title>
-        <v-card-text>
-          <p>Delete this purchase?</p>
-          <p><strong>Date:</strong> {{ deletePurchaseData.purchase ? new Date(deletePurchaseData.purchase.date).toLocaleDateString() : '' }}</p>
-          <p><strong>Rolls:</strong> {{ deletePurchaseData.purchase?.rolls }}</p>
-          <p><strong>Price:</strong> ${{ deletePurchaseData.purchase?.price.toFixed(2) }}</p>
-        </v-card-text>
-        <v-card-actions>
-          <v-spacer></v-spacer>
-          <v-btn @click="showDeletePurchaseDialog = false">Cancel</v-btn>
-          <v-btn @click="deletePurchase" color="error">Delete</v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+    <ConfirmDeleteDialog v-model="showDeletePurchaseDialog" title="Confirm Delete Purchase" @confirm="deletePurchase">
+      <p>Delete this purchase?</p>
+      <p><strong>Date:</strong> {{ deletePurchaseData.purchase ? formatDate(deletePurchaseData.purchase.date) : '' }}</p>
+      <p><strong>Rolls:</strong> {{ deletePurchaseData.purchase?.rolls }}</p>
+      <p><strong>Price:</strong> ${{ deletePurchaseData.purchase?.price.toFixed(2) }}</p>
+    </ConfirmDeleteDialog>
 
     <EditPurchaseDialog
       v-model="showEditPurchaseDialog"
@@ -273,6 +251,8 @@ import {computed, ref} from 'vue'
 import {store} from '../stores/filamentStore.js'
 import ButtonWithToolTip from "@/components/ButtonWithToolTip.vue";
 import EditPurchaseDialog from "@/components/EditPurchaseDialog.vue";
+import ConfirmDeleteDialog from "@/components/ConfirmDeleteDialog.vue";
+import { formatDate, getLocalDateString } from '../composables/useFormatting.js'
 
 const brand = ref('')
 const type = ref('')
@@ -493,15 +473,5 @@ function saveEditPurchase({ purchase, date, rolls, price }) {
   }
 }
 
-function getLocalDateString() {
-  const d = new Date()
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-}
-
-function formatDate(dateString) {
-  // Parse date string directly to avoid timezone issues
-  const [year, month, day] = dateString.split('-')
-  return new Date(year, month - 1, day).toLocaleDateString()
-}
 
 </script>

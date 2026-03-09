@@ -6,52 +6,10 @@
         <v-form @submit.prevent="addFlushData" v-if="store.filaments.length >= 2">
           <v-row>
             <v-col cols="12" md="6">
-              <v-autocomplete
-                v-model="fromId"
-                :items="store.filaments"
-                :item-title="getFilamentSearchText"
-                item-value="id"
-                label="FROM filament"
-                clearable
-                required
-                chips
-              >
-                <template v-slot:item="{ props, item }">
-                  <v-list-item v-bind="props" title="" v-if="item && item.raw">
-                    <FilamentSwatch :filament="item.raw"/>
-                  </v-list-item>
-                </template>
-
-                <template v-slot:chip="{ props, item }">
-                  <v-chip v-bind="props" v-if="item && item.value">
-                   <FilamentSwatch :filament="store.getFilamentById(item.value)" single-line />
-                  </v-chip>
-                </template>
-              </v-autocomplete>
+              <FilamentSelect v-model="fromId" label="FROM filament" clearable required />
             </v-col>
             <v-col cols="12" md="6">
-              <v-autocomplete
-                v-model="toId"
-                :items="store.filaments"
-                :item-title="getFilamentSearchText"
-                item-value="id"
-                label="TO filament"
-                clearable
-                required
-                chips
-              >
-                <template v-slot:item="{ props, item }">
-                  <v-list-item v-bind="props" tile="">
-                    <FilamentSwatch :filament="item.raw"/>
-                  </v-list-item>
-                </template>
-
-                <template v-slot:chip="{ props, item }">
-                  <v-chip v-bind="props" v-if="item && item.value">
-                   <FilamentSwatch :filament="store.getFilamentById(item.value)" single-line />
-                  </v-chip>
-                </template>
-              </v-autocomplete>
+              <FilamentSelect v-model="toId" label="TO filament" clearable required />
             </v-col>
           </v-row>
           <v-row>
@@ -115,24 +73,10 @@
           
           <v-row>
             <v-col cols="12" md="6">
-              <v-autocomplete
-                v-model="editData.fromId"
-                :items="store.filaments"
-                :item-title="getFilamentSearchText"
-                item-value="id"
-                label="FROM filament"
-                required
-              ></v-autocomplete>
+              <FilamentSelect v-model="editData.fromId" label="FROM filament" required />
             </v-col>
             <v-col cols="12" md="6">
-              <v-autocomplete
-                v-model="editData.toId"
-                :items="store.filaments"
-                :item-title="getFilamentSearchText"
-                item-value="id"
-                label="TO filament"
-                required
-              ></v-autocomplete>
+              <FilamentSelect v-model="editData.toId" label="TO filament" required />
             </v-col>
           </v-row>
           <v-row>
@@ -169,6 +113,7 @@
 import { ref, computed } from 'vue'
 import { store } from '../stores/filamentStore.js'
 import FilamentSwatch from './FilamentSwatch.vue'
+import FilamentSelect from './FilamentSelect.vue'
 
 const fromId = ref(null)
 const toId = ref(null)
@@ -188,10 +133,6 @@ const retractionOptions = [
   { title: 'Standard', value: 'Standard' },
   { title: 'Long (18mm)', value: 'Long (18mm)' }
 ]
-
-function getFilamentSearchText(filament) {
-  return `${filament.brand} ${filament.type} ${filament.color}`
-}
 
 const headers = [
   { title: 'Sample ID', key: 'sampleId' },
