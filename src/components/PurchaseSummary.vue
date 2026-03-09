@@ -58,6 +58,9 @@
         ${{ (item.price / item.rolls).toFixed(2) }}
       </template>
       <template v-slot:item.actions="{ item }">
+        <v-btn @click="editPurchase(item)" icon size="xsmall" variant="plain" color="primary" class="mr-1">
+          <v-icon>mdi-pencil</v-icon>
+        </v-btn>
         <v-btn @click="confirmDeletePurchase(item)" icon size="xsmall" variant="plain" color="error">
           <v-icon>mdi-delete</v-icon>
         </v-btn>
@@ -88,6 +91,12 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
+    
+    <EditPurchaseDialog
+      v-model="showEditDialog"
+      :purchase="editData.purchase"
+      @save="saveEditPurchase"
+    />
   </div>
 </template>
 
@@ -95,9 +104,14 @@
 import { computed, ref } from 'vue'
 import { store } from '../stores/filamentStore.js'
 import FilamentSwatch from './FilamentSwatch.vue'
+import EditPurchaseDialog from './EditPurchaseDialog.vue'
 
 const showDeleteDialog = ref(false)
+const showEditDialog = ref(false)
 const deleteData = ref({
+  purchase: null
+})
+const editData = ref({
   purchase: null
 })
 
@@ -158,6 +172,15 @@ const mostPurchasedFilament = computed(() => {
 function formatDate(dateString) {
   const [year, month, day] = dateString.split('-')
   return new Date(year, month - 1, day).toLocaleDateString()
+}
+
+function editPurchase(purchase) {
+  editData.value = { purchase }
+  showEditDialog.value = true
+}
+
+function saveEditPurchase({ purchase, date, rolls, price }) {
+  store.editPurchase(purchase.filament.id, purchase.id, date, rolls, price)
 }
 
 function confirmDeletePurchase(purchase) {

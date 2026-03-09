@@ -143,6 +143,9 @@
               ${{ item.price.toFixed(2) }}
             </template>
             <template v-slot:item.actions="{ item }">
+              <v-btn @click="editPurchase(item)" icon size="small" variant="outlined" color="primary" class="mr-1">
+                <v-icon>mdi-pencil</v-icon>
+              </v-btn>
               <v-btn @click="confirmDeletePurchase(item)" icon size="small" variant="outlined" color="error">
                 <v-icon>mdi-delete</v-icon>
               </v-btn>
@@ -256,6 +259,12 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
+
+    <EditPurchaseDialog
+      v-model="showEditPurchaseDialog"
+      :purchase="editPurchaseData.purchase"
+      @save="saveEditPurchase"
+    />
   </div>
 </template>
 
@@ -263,6 +272,7 @@
 import {computed, ref} from 'vue'
 import {store} from '../stores/filamentStore.js'
 import ButtonWithToolTip from "@/components/ButtonWithToolTip.vue";
+import EditPurchaseDialog from "@/components/EditPurchaseDialog.vue";
 
 const brand = ref('')
 const type = ref('')
@@ -311,6 +321,11 @@ const purchaseData = ref({
 
 const showDeletePurchaseDialog = ref(false)
 const deletePurchaseData = ref({
+  purchase: null
+})
+
+const showEditPurchaseDialog = ref(false)
+const editPurchaseData = ref({
   purchase: null
 })
 
@@ -462,6 +477,20 @@ function deletePurchase() {
     detailsData.value.purchases = [...updatedFilament.purchases]
   }
   showDeletePurchaseDialog.value = false
+}
+
+function editPurchase(purchase) {
+  editPurchaseData.value = { purchase }
+  showEditPurchaseDialog.value = true
+}
+
+function saveEditPurchase({ purchase, date, rolls, price }) {
+  store.editPurchase(detailsData.value.id, purchase.id, date, rolls, price)
+
+  const updatedFilament = store.getFilamentById(detailsData.value.id)
+  if (updatedFilament) {
+    detailsData.value.purchases = [...updatedFilament.purchases]
+  }
 }
 
 function getLocalDateString() {
