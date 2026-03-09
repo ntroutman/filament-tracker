@@ -1,8 +1,8 @@
 <template>
   <div>
-    <!-- Add Filament Card -->
+    <!-- Filament Browse Card -->
     <v-card class="mb-6">
-      <v-card-title>Add New Filament</v-card-title>
+      <v-card-title>Browse Filament</v-card-title>
       <v-card-text>
         <v-form @submit.prevent="addFilament">
           <v-row>
@@ -301,7 +301,7 @@ const deleteData = ref({
 const showPurchaseDialog = ref(false)
 const purchaseData = ref({
   filament: null,
-  date: new Date().toISOString().split('T')[0],
+  date: getLocalDateString(),
   rolls: 1,
   price: ''
 })
@@ -422,7 +422,7 @@ function openPurchaseDialog(item) {
   const filament = store.getFilamentById(item.id)
   purchaseData.value = {
     filament,
-    date: new Date().toISOString().split('T')[0],
+    date: getLocalDateString(),
     rolls: 1,
     price: ''
   }
@@ -459,6 +459,11 @@ function deletePurchase() {
     detailsData.value.purchases = [...updatedFilament.purchases]
   }
   showDeletePurchaseDialog.value = false
+}
+
+function getLocalDateString() {
+  const d = new Date()
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 
 function formatDate(dateString) {
