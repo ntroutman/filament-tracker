@@ -1,0 +1,114 @@
+<template>
+  <v-row>
+    <v-col cols="12" md="6">
+      <v-card class="pa-4" subtitle="Spending Over Time">
+        <v-chart
+          v-if="spendingOverTimeOption"
+          :option="spendingOverTimeOption"
+          style="height: 300px"
+          autoresize
+        />
+        <v-alert v-else type="info" variant="tonal" class="mt-2">
+          No purchase data available for chart.
+        </v-alert>
+      </v-card>
+    </v-col>
+  </v-row>
+</template>
+
+<script setup>
+import { computed } from 'vue'
+import { use } from 'echarts/core'
+import { BarChart, LineChart } from 'echarts/charts'
+import { GridComponent, TooltipComponent, LegendComponent } from 'echarts/components'
+import { CanvasRenderer } from 'echarts/renderers'
+import VChart from 'vue-echarts'
+import { store } from '../stores/filamentStore.js'
+
+use([BarChart, LineChart, GridComponent, TooltipComponent, LegendComponent, CanvasRenderer])
+
+const allPurchases = computed(() => {
+  const purchases = []
+  store.filaments.forEach(filament => {
+    if (filament.purchases) {
+      filament.purchases.forEach(purchase => {
+        purchases.push({
+          ...purchase,
+          filament
+        })
+      })
+    }
+  })
+  return purchases
+})
+
+const spendingOverTimeOption = computed(() => {
+  if (allPurchases.value.length === 0) return null
+
+  // Group by YYYY-MM and sum price
+  const monthlyMap = {}
+  allPurchases.value.forEach(p => {
+    const month = p.date ? p.date.substring(0, 7) : null
+    if (month) {
+      monthlyMap[month] = (monthlyMap[month] || 0) + p.price
+    }
+  })
+
+  const sortedMonths = Object.keys(monthlyMap).sort()
+  const monthlyValues = sortedMonths.map(m => monthlyMap[m])
+
+  // Calculate cumulative running total
+  let cumulative = 0
+  const cumulativeValues = monthlyValues.map(v => {
+    cumulative += v
+    return cumulative
+  })
+
+  return {
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { type: 'cross' }
+    },
+    legend: {
+      data: ['Monthly Spend', 'Cumulative']
+    },
+    xAxis: {
+      type: 'category',
+      data: sortedMonths
+    },
+    yAxis: [
+      {
+        type: 'value',
+        name: 'Monthly ($)',
+        position: 'left',
+        axisLabel: {
+          formatter: '${value}'
+        }
+      },
+      {
+        type: 'value',
+        name: 'Cumulative ($)',
+        position: 'right',
+        axisLabel: {
+          formatter: '${value}'
+        }
+      }
+    ],
+    series: [
+      {
+        name: 'Monthly Spend',
+        type: 'bar',
+        data: monthlyValues,
+        yAxisIndex: 0
+      },
+      {
+        name: 'Cumulative',
+        type: 'line',
+        data: cumulativeValues,
+        yAxisIndex: 1,
+        smooth: true
+      }
+    ]
+  }
+})
+</script>

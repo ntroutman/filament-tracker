@@ -36,7 +36,9 @@
         </v-card>
       </v-col>
     </v-row>
-    
+
+    <PurchaseCharts />
+
     <!-- All Purchases Table -->
     <v-data-table
       v-if="allPurchases.length"
@@ -95,6 +97,7 @@ import { store } from '../stores/filamentStore.js'
 import FilamentSwatch from './FilamentSwatch.vue'
 import EditPurchaseDialog from './EditPurchaseDialog.vue'
 import ConfirmDeleteDialog from './ConfirmDeleteDialog.vue'
+import PurchaseCharts from './PurchaseCharts.vue'
 import { formatDate } from '../composables/useFormatting.js'
 
 const showDeleteDialog = ref(false)
