@@ -35,19 +35,29 @@
         />
       </v-card>
     </v-col>
+    <v-col cols="12" md="6">
+      <v-card class="pa-4" subtitle="Color Distribution">
+        <v-chart
+          v-if="colorDistributionOption"
+          :option="colorDistributionOption"
+          style="height: 300px"
+          autoresize
+        />
+      </v-card>
+    </v-col>
   </v-row>
 </template>
 
 <script setup>
 import { computed } from 'vue'
 import { use } from 'echarts/core'
-import { BarChart, LineChart, HeatmapChart, TreemapChart } from 'echarts/charts'
+import { BarChart, LineChart, HeatmapChart, TreemapChart, PieChart } from 'echarts/charts'
 import { GridComponent, TooltipComponent, LegendComponent, CalendarComponent, VisualMapComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
 import VChart from 'vue-echarts'
 import { store } from '../stores/filamentStore.js'
 
-use([BarChart, LineChart, HeatmapChart, TreemapChart, GridComponent, TooltipComponent, LegendComponent, CalendarComponent, VisualMapComponent, CanvasRenderer])
+use([BarChart, LineChart, HeatmapChart, TreemapChart, PieChart, GridComponent, TooltipComponent, LegendComponent, CalendarComponent, VisualMapComponent, CanvasRenderer])
 
 const allPurchases = computed(() => {
   const purchases = []
@@ -231,6 +241,50 @@ const brandTreemapOption = computed(() => {
         { itemStyle: { borderColor: '#aaa', borderWidth: 1, gapWidth: 1 }, upperLabel: { show: true } },
         { itemStyle: { borderColorSaturation: 0.6, gapWidth: 1 }, colorSaturation: [0.35, 0.65] }
       ]
+    }]
+  }
+})
+
+const colorDistributionOption = computed(() => {
+  if (allPurchases.value.length === 0) return null
+
+  const filamentRolls = {}
+  const filamentColors = {}
+  allPurchases.value.forEach(p => {
+    const label = `${p.filament.brand} ${p.filament.type} ${p.filament.color}`
+    filamentRolls[label] = (filamentRolls[label] || 0) + p.rolls
+    filamentColors[label] = p.filament.hexColor || '#999999'
+  })
+
+  const data = Object.entries(filamentRolls)
+    .map(([name, value]) => ({
+      name,
+      value,
+      itemStyle: { color: filamentColors[name] }
+    }))
+    .sort((a, b) => b.value - a.value)
+
+  return {
+    tooltip: {
+      formatter: (params) => `${params.name}<br/>${params.value} rolls (${params.percent}%)`
+    },
+    legend: {
+      type: 'scroll',
+      orient: 'vertical',
+      right: 10,
+      top: 20,
+      bottom: 20
+    },
+    series: [{
+      type: 'pie',
+      radius: ['40%', '70%'],
+      center: ['35%', '50%'],
+      avoidLabelOverlap: true,
+      label: { show: false },
+      emphasis: {
+        label: { show: true, fontSize: 14, fontWeight: 'bold' }
+      },
+      data: data
     }]
   }
 })
