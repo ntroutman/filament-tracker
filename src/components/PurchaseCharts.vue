@@ -1,5 +1,5 @@
 <template>
-  <v-row>
+  <v-row class="mb-6">
     <v-col cols="12" md="6">
       <v-card class="pa-4" subtitle="Spending Over Time">
         <v-chart
