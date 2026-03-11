@@ -13,19 +13,29 @@
         </v-alert>
       </v-card>
     </v-col>
+    <v-col cols="12" md="6">
+      <v-card class="pa-4" subtitle="Purchase Calendar">
+        <v-chart
+          v-if="calendarHeatmapOption"
+          :option="calendarHeatmapOption"
+          style="height: 300px"
+          autoresize
+        />
+      </v-card>
+    </v-col>
   </v-row>
 </template>
 
 <script setup>
 import { computed } from 'vue'
 import { use } from 'echarts/core'
-import { BarChart, LineChart } from 'echarts/charts'
-import { GridComponent, TooltipComponent, LegendComponent } from 'echarts/components'
+import { BarChart, LineChart, HeatmapChart } from 'echarts/charts'
+import { GridComponent, TooltipComponent, LegendComponent, CalendarComponent, VisualMapComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
 import VChart from 'vue-echarts'
 import { store } from '../stores/filamentStore.js'
 
-use([BarChart, LineChart, GridComponent, TooltipComponent, LegendComponent, CanvasRenderer])
+use([BarChart, LineChart, HeatmapChart, GridComponent, TooltipComponent, LegendComponent, CalendarComponent, VisualMapComponent, CanvasRenderer])
 
 const allPurchases = computed(() => {
   const purchases = []
@@ -107,6 +117,62 @@ const spendingOverTimeOption = computed(() => {
         data: cumulativeValues,
         yAxisIndex: 1,
         smooth: true
+      }
+    ]
+  }
+})
+
+const calendarHeatmapOption = computed(() => {
+  if (allPurchases.value.length === 0) return null
+
+  const today = new Date()
+  const oneYearAgo = new Date(today)
+  oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1)
+
+  const endDate = today.toISOString().substring(0, 10)
+  const startDate = oneYearAgo.toISOString().substring(0, 10)
+
+  // Group purchases by exact date, sum price per day
+  const dailyMap = {}
+  allPurchases.value.forEach(p => {
+    const day = p.date ? p.date.substring(0, 10) : null
+    if (day) {
+      dailyMap[day] = (dailyMap[day] || 0) + p.price
+    }
+  })
+
+  const data = Object.entries(dailyMap).map(([date, total]) => [date, total])
+
+  return {
+    tooltip: {
+      formatter: params => {
+        return `${params.value[0]}<br/>$${params.value[1].toFixed(2)}`
+      }
+    },
+    visualMap: {
+      type: 'piecewise',
+      orient: 'horizontal',
+      left: 'center',
+      bottom: 0,
+      pieces: [
+        { min: 0, max: 0, label: '$0', color: '#ebedf0' },
+        { min: 0.01, max: 25, label: '$0-25', color: '#9be9a8' },
+        { min: 25, max: 50, label: '$25-50', color: '#40c463' },
+        { min: 50, max: 100, label: '$50-100', color: '#30a14e' },
+        { min: 100, label: '$100+', color: '#216e39' }
+      ]
+    },
+    calendar: {
+      range: [startDate, endDate],
+      cellSize: ['auto', 15],
+      yearLabel: { show: false },
+      splitLine: { show: false }
+    },
+    series: [
+      {
+        type: 'heatmap',
+        coordinateSystem: 'calendar',
+        data: data
       }
     ]
   }
