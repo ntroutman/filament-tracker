@@ -24,18 +24,30 @@
       </v-card>
     </v-col>
   </v-row>
+  <v-row class="mb-6">
+    <v-col cols="12" md="6">
+      <v-card class="pa-4" subtitle="Spending by Brand">
+        <v-chart
+          v-if="brandTreemapOption"
+          :option="brandTreemapOption"
+          style="height: 300px"
+          autoresize
+        />
+      </v-card>
+    </v-col>
+  </v-row>
 </template>
 
 <script setup>
 import { computed } from 'vue'
 import { use } from 'echarts/core'
-import { BarChart, LineChart, HeatmapChart } from 'echarts/charts'
+import { BarChart, LineChart, HeatmapChart, TreemapChart } from 'echarts/charts'
 import { GridComponent, TooltipComponent, LegendComponent, CalendarComponent, VisualMapComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
 import VChart from 'vue-echarts'
 import { store } from '../stores/filamentStore.js'
 
-use([BarChart, LineChart, HeatmapChart, GridComponent, TooltipComponent, LegendComponent, CalendarComponent, VisualMapComponent, CanvasRenderer])
+use([BarChart, LineChart, HeatmapChart, TreemapChart, GridComponent, TooltipComponent, LegendComponent, CalendarComponent, VisualMapComponent, CanvasRenderer])
 
 const allPurchases = computed(() => {
   const purchases = []
@@ -175,6 +187,51 @@ const calendarHeatmapOption = computed(() => {
         data: data
       }
     ]
+  }
+})
+
+const brandTreemapOption = computed(() => {
+  if (allPurchases.value.length === 0) return null
+
+  const brandMap = {}
+  allPurchases.value.forEach(p => {
+    const { brand, type, color } = p.filament
+    if (!brandMap[brand]) brandMap[brand] = {}
+    if (!brandMap[brand][type]) brandMap[brand][type] = {}
+    brandMap[brand][type][color] = (brandMap[brand][type][color] || 0) + p.price
+  })
+
+  const data = Object.entries(brandMap).map(([brand, types]) => ({
+    name: brand,
+    children: Object.entries(types).map(([type, colors]) => ({
+      name: type,
+      children: Object.entries(colors).map(([color, value]) => ({
+        name: color,
+        value: Math.round(value * 100) / 100
+      }))
+    }))
+  }))
+
+  return {
+    tooltip: {
+      formatter: (params) => {
+        const path = params.treePathInfo.map(n => n.name).filter(Boolean).join(' > ')
+        return `${path}<br/>$${params.value.toFixed(2)}`
+      }
+    },
+    series: [{
+      type: 'treemap',
+      data: data,
+      roam: false,
+      breadcrumb: { show: true, top: 'bottom' },
+      label: { show: true, formatter: '{b}' },
+      upperLabel: { show: true, height: 20 },
+      levels: [
+        { itemStyle: { borderColor: '#555', borderWidth: 3, gapWidth: 3 } },
+        { itemStyle: { borderColor: '#aaa', borderWidth: 1, gapWidth: 1 }, upperLabel: { show: true } },
+        { itemStyle: { borderColorSaturation: 0.6, gapWidth: 1 }, colorSaturation: [0.35, 0.65] }
+      ]
+    }]
   }
 })
 </script>
