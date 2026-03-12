@@ -99,7 +99,8 @@ const spendingOverTimeOption = computed(() => {
   return {
     tooltip: {
       trigger: 'axis',
-      axisPointer: { type: 'cross' }
+      axisPointer: { type: 'cross' },
+      valueFormatter: (value) => `$${Math.round(value)}`
     },
     legend: {
       data: ['Monthly Spend', 'Cumulative']
