@@ -18,7 +18,7 @@
         <v-chart
           v-if="calendarHeatmapOption"
           :option="calendarHeatmapOption"
-          style="height: 300px"
+          :style="{ height: calendarChartHeight + 'px' }"
           autoresize
         />
       </v-card>
@@ -148,35 +148,48 @@ const spendingOverTimeOption = computed(() => {
 const calendarHeatmapOption = computed(() => {
   if (allPurchases.value.length === 0) return null
 
-  const today = new Date()
-  const oneYearAgo = new Date(today)
-  oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1)
-
-  const endDate = today.toISOString().substring(0, 10)
-  const startDate = oneYearAgo.toISOString().substring(0, 10)
-
   // Group purchases by exact date, sum price per day
   const dailyMap = {}
+  const yearsSet = new Set()
   allPurchases.value.forEach(p => {
     const day = p.date ? p.date.substring(0, 10) : null
     if (day) {
       dailyMap[day] = (dailyMap[day] || 0) + p.price
+      yearsSet.add(day.substring(0, 4))
     }
   })
 
-  const data = Object.entries(dailyMap).map(([date, total]) => [date, total])
+  const years = [...yearsSet].sort()
+  const calendarHeight = 130
+  const calendarGap = 30
+
+  const calendars = years.map((year, i) => ({
+    top: 40 + i * (calendarHeight + calendarGap),
+    range: year,
+    cellSize: ['auto', 15],
+    yearLabel: { show: true, position: 'top' },
+    splitLine: { show: false },
+    itemStyle: { borderWidth: 3, borderColor: '#fff' }
+  }))
+
+  const series = years.map((year, i) => ({
+    type: 'heatmap',
+    coordinateSystem: 'calendar',
+    calendarIndex: i,
+    data: Object.entries(dailyMap)
+      .filter(([date]) => date.startsWith(year))
+      .map(([date, total]) => [date, total])
+  }))
 
   return {
     tooltip: {
-      formatter: params => {
-        return `${params.value[0]}<br/>$${params.value[1].toFixed(2)}`
-      }
+      formatter: params => `${params.value[0]}<br/>$${params.value[1].toFixed(2)}`
     },
     visualMap: {
       type: 'piecewise',
       orient: 'horizontal',
       left: 'center',
-      bottom: 0,
+      top: 0,
       pieces: [
         { min: 0, max: 0, label: '$0', color: '#ebedf0' },
         { min: 0.01, max: 25, label: '$0-25', color: '#9be9a8' },
@@ -185,20 +198,18 @@ const calendarHeatmapOption = computed(() => {
         { min: 100, label: '$100+', color: '#216e39' }
       ]
     },
-    calendar: {
-      range: [startDate, endDate],
-      cellSize: ['auto', 15],
-      yearLabel: { show: false },
-      splitLine: { show: false }
-    },
-    series: [
-      {
-        type: 'heatmap',
-        coordinateSystem: 'calendar',
-        data: data
-      }
-    ]
+    calendar: calendars,
+    series: series
   }
+})
+
+const calendarChartHeight = computed(() => {
+  const yearsSet = new Set()
+  allPurchases.value.forEach(p => {
+    if (p.date) yearsSet.add(p.date.substring(0, 4))
+  })
+  const numYears = Math.max(yearsSet.size, 1)
+  return 40 + numYears * 160
 })
 
 const brandTreemapOption = computed(() => {
