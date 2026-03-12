@@ -266,19 +266,19 @@ const brandTreemapOption = computed(() => {
 const colorDistributionOption = computed(() => {
   if (allPurchases.value.length === 0) return null
 
-  const filamentRolls = {}
-  const filamentColors = {}
+  const colorRolls = {}
+  const colorHex = {}
   allPurchases.value.forEach(p => {
-    const label = `${p.filament.brand} ${p.filament.type} ${p.filament.color}`
-    filamentRolls[label] = (filamentRolls[label] || 0) + p.rolls
-    filamentColors[label] = p.filament.hexColor || '#999999'
+    const color = p.filament.color
+    colorRolls[color] = (colorRolls[color] || 0) + p.rolls
+    if (!colorHex[color]) colorHex[color] = p.filament.hexColor || '#999999'
   })
 
-  const data = Object.entries(filamentRolls)
+  const data = Object.entries(colorRolls)
     .map(([name, value]) => ({
       name,
       value,
-      itemStyle: { color: filamentColors[name] }
+      itemStyle: { color: colorHex[name] }
     }))
     .sort((a, b) => b.value - a.value)
 
