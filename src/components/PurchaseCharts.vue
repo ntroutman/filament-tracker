@@ -51,13 +51,13 @@
 <script setup>
 import { computed } from 'vue'
 import { use } from 'echarts/core'
-import { BarChart, LineChart, HeatmapChart, TreemapChart, PieChart } from 'echarts/charts'
+import { BarChart, LineChart, HeatmapChart, TreemapChart, PieChart, CustomChart } from 'echarts/charts'
 import { GridComponent, TooltipComponent, LegendComponent, VisualMapComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
 import VChart from 'vue-echarts'
 import { store } from '../stores/filamentStore.js'
 
-use([BarChart, LineChart, HeatmapChart, TreemapChart, PieChart, GridComponent, TooltipComponent, LegendComponent, VisualMapComponent, CanvasRenderer])
+use([BarChart, LineChart, HeatmapChart, TreemapChart, PieChart, CustomChart, GridComponent, TooltipComponent, LegendComponent, VisualMapComponent, CanvasRenderer])
 
 const allPurchases = computed(() => {
   const purchases = []
@@ -147,11 +147,29 @@ const spendingOverTimeOption = computed(() => {
 
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
+function interpolateColor(colors, t) {
+  t = Math.max(0, Math.min(1, t))
+  const idx = t * (colors.length - 1)
+  const lo = Math.floor(idx)
+  const hi = Math.min(lo + 1, colors.length - 1)
+  const f = idx - lo
+  const parse = hex => [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)]
+  const [r1, g1, b1] = parse(colors[lo])
+  const [r2, g2, b2] = parse(colors[hi])
+  const r = Math.round(r1 + (r2 - r1) * f)
+  const g = Math.round(g1 + (g2 - g1) * f)
+  const b = Math.round(b1 + (b2 - b1) * f)
+  return `rgb(${r},${g},${b})`
+}
+
+const greenRamp = ['#ebedf0', '#9be9a8', '#40c463', '#30a14e', '#216e39']
+const blueRamp = ['#ebedf0', '#9ecae1', '#6baed6', '#3182bd', '#08519c']
+
 const calendarHeatmapOption = computed(() => {
   if (allPurchases.value.length === 0) return null
 
-  // Group purchases by year+month, sum price
-  const monthlyMap = {}
+  const costMap = {}
+  const rollsMap = {}
   const yearsSet = new Set()
   allPurchases.value.forEach(p => {
     if (!p.date) return
@@ -159,28 +177,34 @@ const calendarHeatmapOption = computed(() => {
     const monthIdx = parseInt(p.date.substring(5, 7), 10) - 1
     yearsSet.add(year)
     const key = `${year}-${monthIdx}`
-    monthlyMap[key] = (monthlyMap[key] || 0) + p.price
+    costMap[key] = (costMap[key] || 0) + p.price
+    rollsMap[key] = (rollsMap[key] || 0) + p.rolls
   })
 
   const years = [...yearsSet].sort()
+  const maxCost = Math.max(...Object.values(costMap), 1)
+  const maxRolls = Math.max(...Object.values(rollsMap), 1)
 
-  // ECharts heatmap data: [monthIdx, yearIdx, value]
+  // data: [monthIdx, yearIdx, cost, rolls]
   const data = []
   years.forEach((year, yi) => {
     for (let mi = 0; mi < 12; mi++) {
-      const val = monthlyMap[`${year}-${mi}`]
-      if (val) data.push([mi, yi, val])
+      const key = `${year}-${mi}`
+      const cost = costMap[key] || 0
+      const rolls = rollsMap[key] || 0
+      if (cost || rolls) data.push([mi, yi, cost, rolls])
     }
   })
 
-  const maxVal = Math.max(...data.map(d => d[2]), 1)
-
   return {
     tooltip: {
-      formatter: params => `${months[params.value[0]]} ${years[params.value[1]]}<br/>$${Math.round(params.value[2])}`
+      formatter: params => {
+        const [mi, yi, cost, rolls] = params.value
+        return `${months[mi]} ${years[yi]}<br/>$${Math.round(cost)} · ${rolls} roll${rolls !== 1 ? 's' : ''}`
+      }
     },
     grid: {
-      top: 10,
+      top: 30,
       left: 60,
       right: 20,
       bottom: 40
@@ -195,25 +219,46 @@ const calendarHeatmapOption = computed(() => {
       data: years,
       splitArea: { show: true }
     },
-    visualMap: {
-      min: 0,
-      max: maxVal,
-      calculable: true,
-      orient: 'horizontal',
-      left: 'center',
-      bottom: 0,
-      show: false,
-      inRange: {
-        color: ['#ebedf0', '#9be9a8', '#40c463', '#30a14e', '#216e39']
-      }
-    },
+    graphic: [
+      { type: 'text', left: 10, top: 5, style: { text: '◤ Cost', fill: '#30a14e', fontSize: 11 } },
+      { type: 'text', left: 80, top: 5, style: { text: '◢ Rolls', fill: '#3182bd', fontSize: 11 } }
+    ],
     series: [{
-      type: 'heatmap',
+      type: 'custom',
       data: data,
-      itemStyle: { borderColor: '#fff', borderWidth: 3 },
-      emphasis: {
-        itemStyle: { shadowBlur: 10, shadowColor: 'rgba(0, 0, 0, 0.5)' }
-      }
+      renderItem: (params, api) => {
+        const [mi, yi, cost, rolls] = api.value(0) !== undefined
+          ? [api.value(0), api.value(1), api.value(2), api.value(3)]
+          : [0, 0, 0, 0]
+        const point = api.coord([mi, yi])
+        const size = api.size([1, 1])
+        const hw = size[0] / 2 - 1.5
+        const hh = size[1] / 2 - 1.5
+        const x = point[0]
+        const y = point[1]
+
+        const costColor = interpolateColor(greenRamp, cost / maxCost)
+        const rollsColor = interpolateColor(blueRamp, rolls / maxRolls)
+
+        const children = []
+        if (cost > 0) {
+          children.push({
+            type: 'polygon',
+            shape: { points: [[x - hw, y - hh], [x + hw, y - hh], [x - hw, y + hh]] },
+            style: { fill: costColor }
+          })
+        }
+        if (rolls > 0) {
+          children.push({
+            type: 'polygon',
+            shape: { points: [[x + hw, y - hh], [x + hw, y + hh], [x - hw, y + hh]] },
+            style: { fill: rollsColor }
+          })
+        }
+
+        return { type: 'group', children }
+      },
+      encode: { x: 0, y: 1, tooltip: [0, 1, 2, 3] }
     }]
   }
 })
