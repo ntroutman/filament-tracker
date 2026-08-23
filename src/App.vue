@@ -49,15 +49,37 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, watch, onMounted, onUnmounted } from 'vue'
 import { store } from './stores/filamentStore.js'
 import FilamentCatalog from './components/FilamentCatalog.vue'
 import FlushEntry from './components/FlushEntry.vue'
 import PivotTable from './components/PivotTable.vue'
 import PurchaseSummary from './components/PurchaseSummary.vue'
 
-const currentView = ref('catalog')
+const validViews = ['catalog', 'entry', 'pivot', 'purchases']
+
+function viewFromHash() {
+  const view = window.location.hash.replace(/^#/, '')
+  return validViews.includes(view) ? view : 'catalog'
+}
+
+const currentView = ref(viewFromHash())
 const csvInput = ref(null)
+
+// Reflect tab changes in the URL without stacking history entries per click.
+watch(currentView, (view) => {
+  if (viewFromHash() !== view) {
+    window.history.replaceState(null, '', `#${view}`)
+  }
+})
+
+// Follow back/forward and links pasted into an already-open tab.
+function syncViewFromHash() {
+  currentView.value = viewFromHash()
+}
+
+onMounted(() => window.addEventListener('hashchange', syncViewFromHash))
+onUnmounted(() => window.removeEventListener('hashchange', syncViewFromHash))
 
 function importData(event) {
   const file = event.target.files[0]
