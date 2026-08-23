@@ -5,34 +5,36 @@
     <!-- Stats Cards -->
     <v-row class="mb-6">
       <v-col cols="12" md="2">
-        <v-card class="text-center pa-4">
+        <v-card class="text-center pa-4 h-100 d-flex flex-column justify-center">
           <div class="text-h4">{{ totalPurchases }}</div>
           <div class="text-caption">Total Purchases</div>
         </v-card>
       </v-col>
       <v-col cols="12" md="2">
-        <v-card class="text-center pa-4">
+        <v-card class="text-center pa-4 h-100 d-flex flex-column justify-center">
           <div class="text-h4">{{ totalRolls }}</div>
           <div class="text-caption">Total Rolls</div>
         </v-card>
       </v-col>
       <v-col cols="12" md="2">
-        <v-card class="text-center pa-4">
-          <div class="text-h4">${{ totalSpent.toFixed(2) }}</div>
-          <div class="text-caption">Total Spent</div>
-        </v-card>
-      </v-col>
-      <v-col cols="12" md="2">
-        <v-card class="text-center pa-4">
+        <v-card class="text-center pa-4 h-100 d-flex flex-column justify-center">
           <div class="text-h4">${{ avgCostPerRoll.toFixed(2) }}</div>
           <div class="text-caption">Avg Cost/Roll</div>
         </v-card>
       </v-col>
-      <v-col cols="12" md="4">
-        <v-card class="pa-4">
-          <div class="text-caption mb-2">Most Purchased</div>
-          <FilamentSwatch v-if="mostPurchasedFilament" :filament="mostPurchasedFilament" />
-          <div v-else class="text-body-2">No purchases yet</div>
+      <v-col cols="12" md="3">
+        <v-card class="text-center pa-4 h-100 d-flex flex-column justify-center">
+          <div class="text-h4 text-no-wrap">${{ totalSpent.toFixed(2) }}</div>
+          <div class="text-caption">Total Spent</div>
+        </v-card>
+      </v-col>
+      <v-col cols="12" md="3">
+        <v-card class="text-center pa-4 h-100 d-flex flex-column justify-center">
+          <div class="d-flex justify-center">
+            <FilamentSwatch v-if="mostPurchasedFilament" :filament="mostPurchasedFilament" />
+            <div v-else class="text-body-2">No purchases yet</div>
+          </div>
+          <div class="text-caption">Most Purchased</div>
         </v-card>
       </v-col>
     </v-row>
