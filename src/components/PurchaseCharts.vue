@@ -1,49 +1,18 @@
 <template>
   <v-row class="mb-6">
     <v-col cols="12" md="6">
-      <v-card class="pa-4" subtitle="Spending Over Time">
-        <v-chart
-          v-if="spendingOverTimeOption"
-          :option="spendingOverTimeOption"
-          style="height: 300px"
-          autoresize
-        />
-        <v-alert v-else type="info" variant="tonal" class="mt-2">
-          No purchase data available for chart.
-        </v-alert>
-      </v-card>
+      <ChartCard title="Spending Over Time" :option="spendingOverTimeOption" />
     </v-col>
     <v-col cols="12" md="6">
-      <v-card class="pa-4" subtitle="Purchase Calendar">
-        <v-chart
-          v-if="calendarHeatmapOption"
-          :option="calendarHeatmapOption"
-          style="height: 300px"
-          autoresize
-        />
-      </v-card>
+      <ChartCard title="Purchase Calendar" :option="calendarHeatmapOption" />
     </v-col>
   </v-row>
   <v-row class="mb-6">
     <v-col cols="12" md="6">
-      <v-card class="pa-4" subtitle="Spending by Brand">
-        <v-chart
-          v-if="brandTreemapOption"
-          :option="brandTreemapOption"
-          style="height: 300px"
-          autoresize
-        />
-      </v-card>
+      <ChartCard title="Spending by Brand" :option="brandTreemapOption" />
     </v-col>
     <v-col cols="12" md="6">
-      <v-card class="pa-4" subtitle="Color Distribution">
-        <v-chart
-          v-if="colorDistributionOption"
-          :option="colorDistributionOption"
-          style="height: 300px"
-          autoresize
-        />
-      </v-card>
+      <ChartCard title="Color Distribution" :option="colorDistributionOption" />
     </v-col>
   </v-row>
 </template>
@@ -55,6 +24,7 @@ import { BarChart, LineChart, HeatmapChart, TreemapChart, PieChart, CustomChart 
 import { GridComponent, TooltipComponent, LegendComponent, VisualMapComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
 import VChart from 'vue-echarts'
+import ChartCard from './ChartCard.vue'
 import { store } from '../stores/filamentStore.js'
 
 use([BarChart, LineChart, HeatmapChart, TreemapChart, PieChart, CustomChart, GridComponent, TooltipComponent, LegendComponent, VisualMapComponent, CanvasRenderer])
