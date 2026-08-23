@@ -23,7 +23,6 @@ import { use } from 'echarts/core'
 import { BarChart, LineChart, HeatmapChart, TreemapChart, PieChart, CustomChart } from 'echarts/charts'
 import { GridComponent, TooltipComponent, LegendComponent, VisualMapComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
-import VChart from 'vue-echarts'
 import ChartCard from './ChartCard.vue'
 import { store } from '../stores/filamentStore.js'
 
