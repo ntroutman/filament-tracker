@@ -29,7 +29,12 @@
       />
     </v-col>
     <v-col cols="12" md="6">
-      <ChartCard title="Color Distribution" :option="colorDistributionOption" />
+      <ChartCard
+        title="Color Distribution"
+        :option="colorDistributionOption"
+        clickable
+        @chart-click="handleColorClick"
+      />
     </v-col>
   </v-row>
 </template>
@@ -42,7 +47,7 @@ import { GridComponent, TooltipComponent, LegendComponent, VisualMapComponent } 
 import { CanvasRenderer } from 'echarts/renderers'
 import ChartCard from './ChartCard.vue'
 import { allPurchases, filterPurchases, monthKeyOf } from '../composables/usePurchases.js'
-import { purchaseFilters, setTreemapPath, toggleMonth } from '../composables/usePurchaseFilters.js'
+import { purchaseFilters, setTreemapPath, toggleColor, toggleMonth } from '../composables/usePurchaseFilters.js'
 
 use([BarChart, LineChart, HeatmapChart, TreemapChart, PieChart, CustomChart, GridComponent, TooltipComponent, LegendComponent, VisualMapComponent, CanvasRenderer])
 
@@ -358,7 +363,7 @@ function hexToHsl(hex) {
 }
 
 const colorDistributionOption = computed(() => {
-  const purchases = filterPurchases(allPurchases.value)
+  const purchases = filterPurchases(allPurchases.value, { except: ['color'] })
   if (purchases.length === 0) return null
 
   const colorRolls = {}
@@ -373,7 +378,10 @@ const colorDistributionOption = computed(() => {
     .map(([name, value]) => ({
       name,
       value,
-      itemStyle: { color: colorHex[name] },
+      itemStyle: {
+        color: colorHex[name],
+        ...(name === purchaseFilters.color ? { borderColor: selectedColor, borderWidth: 4 } : {})
+      },
       _hsl: hexToHsl(colorHex[name])
     }))
     .sort((a, b) => {
@@ -401,4 +409,10 @@ const colorDistributionOption = computed(() => {
     }]
   }
 })
+
+function handleColorClick(params) {
+  if (params.componentType === 'series' && params.seriesType === 'pie' && typeof params.name === 'string') {
+    toggleColor(params.name)
+  }
+}
 </script>

@@ -12,10 +12,15 @@ export function toggleMonth(monthKey) {
   purchaseFilters.month = purchaseFilters.month === monthKey ? null : monthKey
 }
 
+// The treemap sets all three at once, so one navigation is one state change.
 export function setTreemapPath({ brand, type, color }) {
   purchaseFilters.brand = brand
   purchaseFilters.type = type
   purchaseFilters.color = color
+}
+
+export function toggleColor(color) {
+  purchaseFilters.color = purchaseFilters.color === color ? null : color
 }
 
 export function clearFilter(key) {
