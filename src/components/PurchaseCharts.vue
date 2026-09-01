@@ -326,7 +326,7 @@ const brandTreemapOption = computed(() => {
     brandMap[brand][type][color] = (brandMap[brand][type][color] || 0) + p.price
   })
 
-  const selectedItemStyle = { borderColor: selectedColor, borderWidth: 5 }
+  const selectedItemStyle = { borderColor: selectedColor, borderWidth: 3 }
   const data = Object.entries(brandMap).map(([brand, types]) => ({
     name: brand,
     ...(treemapNodeMatches(brand) ? { itemStyle: selectedItemStyle } : {}),
