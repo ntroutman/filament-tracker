@@ -346,29 +346,41 @@ const brandTreemapOption = computed(() => {
     const { brand, type, color } = p.filament
     if (!brandMap[brand]) brandMap[brand] = {}
     if (!brandMap[brand][type]) brandMap[brand][type] = {}
-    brandMap[brand][type][color] = (brandMap[brand][type][color] || 0) + p.price
+    if (!brandMap[brand][type][color]) brandMap[brand][type][color] = { price: 0, rolls: 0 }
+    brandMap[brand][type][color].price += p.price
+    brandMap[brand][type][color].rolls += p.rolls
   })
 
   const selectedItemStyle = { borderColor: selectedColor, borderWidth: 2 }
-  const data = Object.entries(brandMap).map(([brand, types]) => ({
-    name: brand,
-    ...(treemapNodeMatches(0, brand) ? { itemStyle: selectedItemStyle } : {}),
-    children: Object.entries(types).map(([type, colors]) => ({
-      name: type,
-      ...(treemapNodeMatches(1, brand, type) ? { itemStyle: selectedItemStyle } : {}),
-      children: Object.entries(colors).map(([color, value]) => ({
+  const data = Object.entries(brandMap).map(([brand, types]) => {
+    const typeNodes = Object.entries(types).map(([type, colors]) => {
+      const colorNodes = Object.entries(colors).map(([color, { price, rolls }]) => ({
         name: color,
-        value: Math.round(value * 100) / 100,
+        value: Math.round(price * 100) / 100,
+        rolls,
         ...(treemapNodeMatches(2, brand, type, color) ? { itemStyle: selectedItemStyle } : {})
       }))
-    }))
-  }))
+      return {
+        name: type,
+        children: colorNodes,
+        rolls: colorNodes.reduce((sum, n) => sum + n.rolls, 0),
+        ...(treemapNodeMatches(1, brand, type) ? { itemStyle: selectedItemStyle } : {})
+      }
+    })
+    return {
+      name: brand,
+      children: typeNodes,
+      rolls: typeNodes.reduce((sum, n) => sum + n.rolls, 0),
+      ...(treemapNodeMatches(0, brand) ? { itemStyle: selectedItemStyle } : {})
+    }
+  })
 
   return {
     tooltip: {
       formatter: (params) => {
         const path = params.treeAncestors.map(n => n.name).filter(Boolean).join(' > ')
-        return `${path}<br/>$${params.value.toFixed(2)}`
+        const rolls = params.data.rolls
+        return `${path}<br/>$${params.value.toFixed(2)} · ${rolls} roll${rolls !== 1 ? 's' : ''}`
       }
     },
     series: [{
