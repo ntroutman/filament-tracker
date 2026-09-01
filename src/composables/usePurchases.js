@@ -29,6 +29,10 @@ export function filterPurchases(purchases, { except = [] } = {}) {
       return false
     }
 
+    if (!except.includes('color') && purchaseFilters.color && purchase.filament.color !== purchaseFilters.color) {
+      return false
+    }
+
     return true
   })
 }

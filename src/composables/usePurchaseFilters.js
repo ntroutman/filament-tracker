@@ -2,11 +2,16 @@ import { computed, reactive } from 'vue'
 import { formatMonthKey } from './useFormatting.js'
 
 export const purchaseFilters = reactive({
-  month: null
+  month: null,
+  color: null
 })
 
 export function toggleMonth(monthKey) {
   purchaseFilters.month = purchaseFilters.month === monthKey ? null : monthKey
+}
+
+export function toggleColor(color) {
+  purchaseFilters.color = purchaseFilters.color === color ? null : color
 }
 
 export function clearFilter(key) {
@@ -30,6 +35,13 @@ export const activeChips = computed(() => {
     chips.push({
       key: 'month',
       label: formatMonthKey(purchaseFilters.month)
+    })
+  }
+
+  if (purchaseFilters.color) {
+    chips.push({
+      key: 'color',
+      label: purchaseFilters.color
     })
   }
 

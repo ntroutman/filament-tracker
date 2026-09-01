@@ -22,7 +22,12 @@
       <ChartCard title="Spending by Brand" :option="brandTreemapOption" />
     </v-col>
     <v-col cols="12" md="6">
-      <ChartCard title="Color Distribution" :option="colorDistributionOption" />
+      <ChartCard
+        title="Color Distribution"
+        :option="colorDistributionOption"
+        clickable
+        @chart-click="handleColorClick"
+      />
     </v-col>
   </v-row>
 </template>
@@ -35,11 +40,11 @@ import { GridComponent, TooltipComponent, LegendComponent, VisualMapComponent } 
 import { CanvasRenderer } from 'echarts/renderers'
 import ChartCard from './ChartCard.vue'
 import { allPurchases, filterPurchases, monthKeyOf } from '../composables/usePurchases.js'
-import { purchaseFilters, toggleMonth } from '../composables/usePurchaseFilters.js'
+import { purchaseFilters, toggleColor, toggleMonth } from '../composables/usePurchaseFilters.js'
 
 use([BarChart, LineChart, HeatmapChart, TreemapChart, PieChart, CustomChart, GridComponent, TooltipComponent, LegendComponent, VisualMapComponent, CanvasRenderer])
 
-const selectedMonthColor = '#c2410c'
+const selectedColor = '#c2410c'
 
 const spendingOverTimeOption = computed(() => {
   const purchases = filterPurchases(allPurchases.value, { except: ['month'] })
@@ -58,7 +63,7 @@ const spendingOverTimeOption = computed(() => {
   const monthlyValues = sortedMonths.map(m => monthlyMap[m])
   const monthlySeriesData = sortedMonths.map((month, index) => ({
     value: monthlyValues[index],
-    ...(month === purchaseFilters.month ? { itemStyle: { color: selectedMonthColor } } : {})
+    ...(month === purchaseFilters.month ? { itemStyle: { color: selectedColor } } : {})
   }))
 
   // Calculate cumulative running total
@@ -248,7 +253,7 @@ const calendarHeatmapOption = computed(() => {
           children.push({
             type: 'rect',
             shape: { x: x - hw, y: y - hh, width: hw * 2, height: hh * 2 },
-            style: { fill: 'transparent', stroke: selectedMonthColor, lineWidth: 3 }
+            style: { fill: 'transparent', stroke: selectedColor, lineWidth: 3 }
           })
         }
 
@@ -322,7 +327,7 @@ function hexToHsl(hex) {
 }
 
 const colorDistributionOption = computed(() => {
-  const purchases = filterPurchases(allPurchases.value)
+  const purchases = filterPurchases(allPurchases.value, { except: ['color'] })
   if (purchases.length === 0) return null
 
   const colorRolls = {}
@@ -337,7 +342,10 @@ const colorDistributionOption = computed(() => {
     .map(([name, value]) => ({
       name,
       value,
-      itemStyle: { color: colorHex[name] },
+      itemStyle: {
+        color: colorHex[name],
+        ...(name === purchaseFilters.color ? { borderColor: selectedColor, borderWidth: 4 } : {})
+      },
       _hsl: hexToHsl(colorHex[name])
     }))
     .sort((a, b) => {
@@ -365,4 +373,10 @@ const colorDistributionOption = computed(() => {
     }]
   }
 })
+
+function handleColorClick(params) {
+  if (params.componentType === 'series' && params.seriesType === 'pie' && typeof params.name === 'string') {
+    toggleColor(params.name)
+  }
+}
 </script>
