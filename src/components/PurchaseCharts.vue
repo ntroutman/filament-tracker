@@ -379,7 +379,7 @@ const brandTreemapOption = computed(() => {
     tooltip: {
       formatter: (params) => {
         const path = params.treeAncestors.map(n => n.name).filter(Boolean).join(' > ')
-        const rolls = params.data.rolls
+        const rolls = params.data.rolls ?? data.reduce((sum, n) => sum + n.rolls, 0)
         return `${path}<br/>$${params.value.toFixed(2)} · ${rolls} roll${rolls !== 1 ? 's' : ''}`
       }
     },
