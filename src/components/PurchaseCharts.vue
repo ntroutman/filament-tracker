@@ -46,12 +46,15 @@ import { BarChart, LineChart, HeatmapChart, TreemapChart, PieChart, CustomChart 
 import { GridComponent, TooltipComponent, LegendComponent, VisualMapComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
 import ChartCard from './ChartCard.vue'
-import { allPurchases, filterPurchases, monthKeyOf } from '../composables/usePurchases.js'
+import { addMonths, allPurchases, filterPurchases, monthKeyOf, monthRange } from '../composables/usePurchases.js'
 import { purchaseFilters, setTreemapPath, toggleColor, toggleMonth } from '../composables/usePurchaseFilters.js'
 
 use([BarChart, LineChart, HeatmapChart, TreemapChart, PieChart, CustomChart, GridComponent, TooltipComponent, LegendComponent, VisualMapComponent, CanvasRenderer])
 
 const selectedColor = '#c2410c'
+
+// Months of history the spend chart shows. Interim until the range filter (a79.5).
+const VISIBLE_MONTHS = 24
 
 const spendingOverTimeOption = computed(() => {
   const purchases = filterPurchases(allPurchases.value, { except: ['month'] })
@@ -66,17 +69,32 @@ const spendingOverTimeOption = computed(() => {
     }
   })
 
-  const sortedMonths = Object.keys(monthlyMap).sort()
-  const monthlyValues = sortedMonths.map(m => monthlyMap[m])
-  const monthlySeriesData = sortedMonths.map((month, index) => ({
-    value: monthlyValues[index],
+  const monthsWithData = Object.keys(monthlyMap).sort()
+
+  // The axis is a continuous timeline, not just the months that have purchases:
+  // collapsing empty months makes the spacing between two bars meaningless (this
+  // data draws 2018-11 and 2024-04 adjacent, 65 months apart). Window it to the
+  // recent past so one old outlier does not flatten everything — a79.5 replaces
+  // this fixed window with a real range filter.
+  const lastMonth = monthsWithData[monthsWithData.length - 1]
+  const windowStart = addMonths(lastMonth, -(VISIBLE_MONTHS - 1))
+  const firstMonth = monthsWithData[0] > windowStart ? monthsWithData[0] : windowStart
+  const axisMonths = monthRange(firstMonth, lastMonth)
+
+  const monthlySeriesData = axisMonths.map(month => ({
+    // null, not 0: leaves the slot empty rather than drawing a zero-height bar.
+    value: monthlyMap[month] ?? null,
     ...(month === purchaseFilters.month ? { itemStyle: { color: selectedColor } } : {})
   }))
 
-  // Calculate cumulative running total
-  let cumulative = 0
-  const cumulativeValues = monthlyValues.map(v => {
-    cumulative += v
+  // Cumulative stays a lifetime running total, so it must not restart at zero
+  // when the window hides earlier purchases.
+  let cumulative = monthsWithData
+    .filter(month => month < firstMonth)
+    .reduce((sum, month) => sum + monthlyMap[month], 0)
+
+  const cumulativeValues = axisMonths.map(month => {
+    cumulative += monthlyMap[month] ?? 0
     return cumulative
   })
 
@@ -91,7 +109,7 @@ const spendingOverTimeOption = computed(() => {
     },
     xAxis: {
       type: 'category',
-      data: sortedMonths
+      data: axisMonths
     },
     yAxis: [
       {
