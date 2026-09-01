@@ -307,9 +307,24 @@ function handleTreemapNavigation(params) {
   if (path) setTreemapFilters(path)
 }
 
-function treemapNodeMatches(brand, type, color) {
-  return (purchaseFilters.brand || purchaseFilters.type || purchaseFilters.color) &&
-    (!purchaseFilters.brand || purchaseFilters.brand === brand) &&
+// Depth of each dimension in the Brand > Type > Color tree.
+const TREEMAP_DEPTH = { brand: 0, type: 1, color: 2 }
+
+// Mark only the shallowest nodes that satisfy every active filter, never their
+// descendants — selecting a brand outlines the brand tile, not each leaf inside
+// it. The depth to mark is the deepest active dimension: type alone marks type
+// tiles across every brand, type + color marks just the matching leaves.
+// Returns -1 when nothing is selected, and no node sits at depth -1.
+function treemapHighlightDepth() {
+  return Object.entries(TREEMAP_DEPTH)
+    .filter(([key]) => purchaseFilters[key])
+    .reduce((deepest, [, depth]) => Math.max(deepest, depth), -1)
+}
+
+function treemapNodeMatches(depth, brand, type, color) {
+  if (depth !== treemapHighlightDepth()) return false
+
+  return (!purchaseFilters.brand || purchaseFilters.brand === brand) &&
     (!purchaseFilters.type || purchaseFilters.type === type) &&
     (!purchaseFilters.color || purchaseFilters.color === color)
 }
@@ -326,17 +341,17 @@ const brandTreemapOption = computed(() => {
     brandMap[brand][type][color] = (brandMap[brand][type][color] || 0) + p.price
   })
 
-  const selectedItemStyle = { borderColor: selectedColor, borderWidth: 3 }
+  const selectedItemStyle = { borderColor: selectedColor, borderWidth: 1 }
   const data = Object.entries(brandMap).map(([brand, types]) => ({
     name: brand,
-    ...(treemapNodeMatches(brand) ? { itemStyle: selectedItemStyle } : {}),
+    ...(treemapNodeMatches(0, brand) ? { itemStyle: selectedItemStyle } : {}),
     children: Object.entries(types).map(([type, colors]) => ({
       name: type,
-      ...(treemapNodeMatches(brand, type) ? { itemStyle: selectedItemStyle } : {}),
+      ...(treemapNodeMatches(1, brand, type) ? { itemStyle: selectedItemStyle } : {}),
       children: Object.entries(colors).map(([color, value]) => ({
         name: color,
         value: Math.round(value * 100) / 100,
-        ...(treemapNodeMatches(brand, type, color) ? { itemStyle: selectedItemStyle } : {})
+        ...(treemapNodeMatches(2, brand, type, color) ? { itemStyle: selectedItemStyle } : {})
       }))
     }))
   }))
