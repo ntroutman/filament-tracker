@@ -18,6 +18,8 @@
       :style="{ height: '300px', cursor: clickable ? 'pointer' : undefined }"
       autoresize
       @click="$emit('chart-click', $event)"
+      @treemapZoomToNode="$emit('treemap-zoom-to-node', $event)"
+      @treemapRootToNode="$emit('treemap-root-to-node', $event)"
     />
     <v-alert v-else type="info" variant="tonal" class="mt-2">
       No purchase data available for chart.
@@ -43,6 +45,8 @@
         :style="{ height: 'calc(100vh - 64px)', cursor: clickable ? 'pointer' : undefined }"
         autoresize
         @click="$emit('chart-click', $event)"
+        @treemapZoomToNode="$emit('treemap-zoom-to-node', $event)"
+        @treemapRootToNode="$emit('treemap-root-to-node', $event)"
       />
     </v-card>
   </v-dialog>
@@ -67,7 +71,7 @@ defineProps({
   }
 })
 
-defineEmits(['chart-click'])
+defineEmits(['chart-click', 'treemap-zoom-to-node', 'treemap-root-to-node'])
 
 const expanded = ref(false)
 </script>

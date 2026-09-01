@@ -19,7 +19,14 @@
   </v-row>
   <v-row class="mb-6">
     <v-col cols="12" md="6">
-      <ChartCard title="Spending by Brand" :option="brandTreemapOption" />
+      <ChartCard
+        title="Spending by Brand"
+        :option="brandTreemapOption"
+        clickable
+        @chart-click="handleTreemapClick"
+        @treemap-zoom-to-node="handleTreemapNavigation"
+        @treemap-root-to-node="handleTreemapNavigation"
+      />
     </v-col>
     <v-col cols="12" md="6">
       <ChartCard title="Color Distribution" :option="colorDistributionOption" />
@@ -35,11 +42,11 @@ import { GridComponent, TooltipComponent, LegendComponent, VisualMapComponent } 
 import { CanvasRenderer } from 'echarts/renderers'
 import ChartCard from './ChartCard.vue'
 import { allPurchases, filterPurchases, monthKeyOf } from '../composables/usePurchases.js'
-import { purchaseFilters, toggleMonth } from '../composables/usePurchaseFilters.js'
+import { purchaseFilters, setTreemapPath, toggleMonth } from '../composables/usePurchaseFilters.js'
 
 use([BarChart, LineChart, HeatmapChart, TreemapChart, PieChart, CustomChart, GridComponent, TooltipComponent, LegendComponent, VisualMapComponent, CanvasRenderer])
 
-const selectedMonthColor = '#c2410c'
+const selectedColor = '#c2410c'
 
 const spendingOverTimeOption = computed(() => {
   const purchases = filterPurchases(allPurchases.value, { except: ['month'] })
@@ -58,7 +65,7 @@ const spendingOverTimeOption = computed(() => {
   const monthlyValues = sortedMonths.map(m => monthlyMap[m])
   const monthlySeriesData = sortedMonths.map((month, index) => ({
     value: monthlyValues[index],
-    ...(month === purchaseFilters.month ? { itemStyle: { color: selectedMonthColor } } : {})
+    ...(month === purchaseFilters.month ? { itemStyle: { color: selectedColor } } : {})
   }))
 
   // Calculate cumulative running total
@@ -248,7 +255,7 @@ const calendarHeatmapOption = computed(() => {
           children.push({
             type: 'rect',
             shape: { x: x - hw, y: y - hh, width: hw * 2, height: hh * 2 },
-            style: { fill: 'transparent', stroke: selectedMonthColor, lineWidth: 3 }
+            style: { fill: 'transparent', stroke: selectedColor, lineWidth: 3 }
           })
         }
 
@@ -259,8 +266,33 @@ const calendarHeatmapOption = computed(() => {
   }
 })
 
+function setTreemapFilters(path) {
+  setTreemapPath({
+    brand: path[0] || null,
+    type: path[1] || null,
+    color: path[2] || null
+  })
+}
+
+function handleTreemapClick(params) {
+  const path = params.treeAncestors?.map(node => node.name).filter(Boolean)
+  if (path) setTreemapFilters(path)
+}
+
+function handleTreemapNavigation(params) {
+  const path = params.targetNode?.getAncestors(true).map(node => node.name).filter(Boolean)
+  if (path) setTreemapFilters(path)
+}
+
+function treemapNodeMatches(brand, type, color) {
+  return (purchaseFilters.brand || purchaseFilters.type || purchaseFilters.color) &&
+    (!purchaseFilters.brand || purchaseFilters.brand === brand) &&
+    (!purchaseFilters.type || purchaseFilters.type === type) &&
+    (!purchaseFilters.color || purchaseFilters.color === color)
+}
+
 const brandTreemapOption = computed(() => {
-  const purchases = filterPurchases(allPurchases.value)
+  const purchases = filterPurchases(allPurchases.value, { except: ['brand', 'type', 'color'] })
   if (purchases.length === 0) return null
 
   const brandMap = {}
@@ -271,13 +303,17 @@ const brandTreemapOption = computed(() => {
     brandMap[brand][type][color] = (brandMap[brand][type][color] || 0) + p.price
   })
 
+  const selectedItemStyle = { borderColor: selectedColor, borderWidth: 5 }
   const data = Object.entries(brandMap).map(([brand, types]) => ({
     name: brand,
+    ...(treemapNodeMatches(brand) ? { itemStyle: selectedItemStyle } : {}),
     children: Object.entries(types).map(([type, colors]) => ({
       name: type,
+      ...(treemapNodeMatches(brand, type) ? { itemStyle: selectedItemStyle } : {}),
       children: Object.entries(colors).map(([color, value]) => ({
         name: color,
-        value: Math.round(value * 100) / 100
+        value: Math.round(value * 100) / 100,
+        ...(treemapNodeMatches(brand, type, color) ? { itemStyle: selectedItemStyle } : {})
       }))
     }))
   }))
@@ -285,7 +321,7 @@ const brandTreemapOption = computed(() => {
   return {
     tooltip: {
       formatter: (params) => {
-        const path = params.treePathInfo.map(n => n.name).filter(Boolean).join(' > ')
+        const path = params.treeAncestors.map(n => n.name).filter(Boolean).join(' > ')
         return `${path}<br/>$${params.value.toFixed(2)}`
       }
     },

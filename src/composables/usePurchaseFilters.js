@@ -2,15 +2,31 @@ import { computed, reactive } from 'vue'
 import { formatMonthKey } from './useFormatting.js'
 
 export const purchaseFilters = reactive({
-  month: null
+  month: null,
+  brand: null,
+  type: null,
+  color: null
 })
 
 export function toggleMonth(monthKey) {
   purchaseFilters.month = purchaseFilters.month === monthKey ? null : monthKey
 }
 
+export function setTreemapPath({ brand, type, color }) {
+  purchaseFilters.brand = brand
+  purchaseFilters.type = type
+  purchaseFilters.color = color
+}
+
 export function clearFilter(key) {
   purchaseFilters[key] = null
+
+  if (key === 'brand') {
+    purchaseFilters.type = null
+    purchaseFilters.color = null
+  } else if (key === 'type') {
+    purchaseFilters.color = null
+  }
 }
 
 export function clearAll() {
@@ -31,6 +47,18 @@ export const activeChips = computed(() => {
       key: 'month',
       label: formatMonthKey(purchaseFilters.month)
     })
+  }
+
+  if (purchaseFilters.brand) {
+    chips.push({ key: 'brand', label: purchaseFilters.brand })
+  }
+
+  if (purchaseFilters.type) {
+    chips.push({ key: 'type', label: purchaseFilters.type })
+  }
+
+  if (purchaseFilters.color) {
+    chips.push({ key: 'color', label: purchaseFilters.color })
   }
 
   return chips

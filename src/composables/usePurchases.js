@@ -28,6 +28,15 @@ export function filterPurchases(purchases, { except = [] } = {}) {
     if (!except.includes('month') && purchaseFilters.month && monthKeyOf(purchase) !== purchaseFilters.month) {
       return false
     }
+    if (!except.includes('brand') && purchaseFilters.brand && purchase.filament.brand !== purchaseFilters.brand) {
+      return false
+    }
+    if (!except.includes('type') && purchaseFilters.type && purchase.filament.type !== purchaseFilters.type) {
+      return false
+    }
+    if (!except.includes('color') && purchaseFilters.color && purchase.filament.color !== purchaseFilters.color) {
+      return false
+    }
 
     return true
   })
