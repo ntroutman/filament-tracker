@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "filament_flush_volumes",
+  "project_id": "fa5d12e3-836e-4a87-bf55-0484570e37d3"
+}
