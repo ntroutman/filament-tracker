@@ -15,8 +15,9 @@
     <v-chart
       v-if="option"
       :option="option"
-      style="height: 300px"
+      :style="{ height: '300px', cursor: clickable ? 'pointer' : undefined }"
       autoresize
+      @click="$emit('chart-click', $event)"
     />
     <v-alert v-else type="info" variant="tonal" class="mt-2">
       No purchase data available for chart.
@@ -39,8 +40,9 @@
       </v-toolbar>
       <v-chart
         :option="option"
-        style="height: calc(100vh - 64px)"
+        :style="{ height: 'calc(100vh - 64px)', cursor: clickable ? 'pointer' : undefined }"
         autoresize
+        @click="$emit('chart-click', $event)"
       />
     </v-card>
   </v-dialog>
@@ -58,8 +60,14 @@ defineProps({
   option: {
     type: Object,
     default: null
+  },
+  clickable: {
+    type: Boolean,
+    default: false
   }
 })
+
+defineEmits(['chart-click'])
 
 const expanded = ref(false)
 </script>

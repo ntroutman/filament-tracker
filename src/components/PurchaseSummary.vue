@@ -1,5 +1,6 @@
 <template>
   <div>
+    <PurchaseFilterBar />
     <h2>Purchases</h2>
     
     <!-- Stats Cards -->
@@ -43,9 +44,9 @@
 
     <!-- All Purchases Table -->
     <v-data-table
-      v-if="allPurchases.length"
+      v-if="filteredPurchases.length"
       :headers="headers"
-      :items="allPurchases"
+      :items="filteredPurchases"
       :items-per-page="25"
       class="elevation-1"
     >
@@ -72,7 +73,7 @@
     </v-data-table>
     
     <v-alert v-else type="info" variant="tonal">
-      No purchases recorded yet.
+      {{ hasActiveFilters ? 'No purchases match the current filters.' : 'No purchases recorded yet.' }}
     </v-alert>
     
     <ConfirmDeleteDialog v-model="showDeleteDialog" title="Confirm Delete Purchase" @confirm="deletePurchase">
@@ -100,7 +101,10 @@ import FilamentSwatch from './FilamentSwatch.vue'
 import EditPurchaseDialog from './EditPurchaseDialog.vue'
 import ConfirmDeleteDialog from './ConfirmDeleteDialog.vue'
 import PurchaseCharts from './PurchaseCharts.vue'
+import PurchaseFilterBar from './PurchaseFilterBar.vue'
 import { formatDate } from '../composables/useFormatting.js'
+import { allPurchases, filterPurchases } from '../composables/usePurchases.js'
+import { hasActiveFilters } from '../composables/usePurchaseFilters.js'
 
 const showDeleteDialog = ref(false)
 const showEditDialog = ref(false)
@@ -120,29 +124,18 @@ const headers = [
   { title: 'Actions', key: 'actions', sortable: false }
 ]
 
-const allPurchases = computed(() => {
-  const purchases = []
-  store.filaments.forEach(filament => {
-    if (filament.purchases) {
-      filament.purchases.forEach(purchase => {
-        purchases.push({
-          ...purchase,
-          filament: filament
-        })
-      })
-    }
-  })
-  return purchases.sort((a, b) => new Date(b.date) - new Date(a.date))
-})
-
-const totalPurchases = computed(() => allPurchases.value.length)
-
-const totalRolls = computed(() => 
-  allPurchases.value.reduce((sum, p) => sum + p.rolls, 0)
+const filteredPurchases = computed(() =>
+  [...filterPurchases(allPurchases.value)].sort((a, b) => new Date(b.date) - new Date(a.date))
 )
 
-const totalSpent = computed(() => 
-  allPurchases.value.reduce((sum, p) => sum + p.price, 0)
+const totalPurchases = computed(() => filteredPurchases.value.length)
+
+const totalRolls = computed(() =>
+  filteredPurchases.value.reduce((sum, p) => sum + p.rolls, 0)
+)
+
+const totalSpent = computed(() =>
+  filteredPurchases.value.reduce((sum, p) => sum + p.price, 0)
 )
 
 const avgCostPerRoll = computed(() => 
@@ -151,17 +144,18 @@ const avgCostPerRoll = computed(() =>
 
 const mostPurchasedFilament = computed(() => {
   const filamentRolls = {}
-  allPurchases.value.forEach(purchase => {
+  filteredPurchases.value.forEach(purchase => {
     const id = purchase.filament.id
     filamentRolls[id] = (filamentRolls[id] || 0) + purchase.rolls
   })
-  
-  const maxRolls = Math.max(...Object.values(filamentRolls))
-  console.log("maxRolls:", maxRolls)
+
+  const rollCounts = Object.values(filamentRolls)
+  if (rollCounts.length === 0) return null
+
+  const maxRolls = Math.max(...rollCounts)
   if (maxRolls === 0) return null
-  
+
   const mostPurchasedId = Object.keys(filamentRolls).find(id => filamentRolls[id] === maxRolls)
-  console.log("mostPurchasedId:", mostPurchasedId, store.getFilamentById(mostPurchasedId))
   return store.getFilamentById(parseInt(mostPurchasedId) || mostPurchasedId)
 })
 

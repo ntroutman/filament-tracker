@@ -1,0 +1,34 @@
+import { computed } from 'vue'
+import { store } from '../stores/filamentStore.js'
+import { purchaseFilters } from './usePurchaseFilters.js'
+
+export const allPurchases = computed(() => {
+  const purchases = []
+  store.filaments.forEach(filament => {
+    if (filament.purchases) {
+      filament.purchases.forEach(purchase => {
+        purchases.push({
+          ...purchase,
+          filament
+        })
+      })
+    }
+  })
+  return purchases
+})
+
+export function monthKeyOf(purchase) {
+  return purchase.date?.substring(0, 7) || null
+}
+
+// A chart used to select a month passes except: ['month'] so it keeps showing
+// every month; otherwise selecting one would leave nothing left to click.
+export function filterPurchases(purchases, { except = [] } = {}) {
+  return purchases.filter(purchase => {
+    if (!except.includes('month') && purchaseFilters.month && monthKeyOf(purchase) !== purchaseFilters.month) {
+      return false
+    }
+
+    return true
+  })
+}

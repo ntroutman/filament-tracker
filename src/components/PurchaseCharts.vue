@@ -1,10 +1,20 @@
 <template>
   <v-row class="mb-6">
     <v-col cols="12" md="6">
-      <ChartCard title="Spending Over Time" :option="spendingOverTimeOption" />
+      <ChartCard
+        title="Spending Over Time"
+        :option="spendingOverTimeOption"
+        clickable
+        @chart-click="handleSpendingClick"
+      />
     </v-col>
     <v-col cols="12" md="6">
-      <ChartCard title="Purchase Calendar" :option="calendarHeatmapOption" />
+      <ChartCard
+        title="Purchase Calendar"
+        :option="calendarHeatmapOption"
+        clickable
+        @chart-click="handleCalendarClick"
+      />
     </v-col>
   </v-row>
   <v-row class="mb-6">
@@ -24,32 +34,21 @@ import { BarChart, LineChart, HeatmapChart, TreemapChart, PieChart, CustomChart 
 import { GridComponent, TooltipComponent, LegendComponent, VisualMapComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
 import ChartCard from './ChartCard.vue'
-import { store } from '../stores/filamentStore.js'
+import { allPurchases, filterPurchases, monthKeyOf } from '../composables/usePurchases.js'
+import { purchaseFilters, toggleMonth } from '../composables/usePurchaseFilters.js'
 
 use([BarChart, LineChart, HeatmapChart, TreemapChart, PieChart, CustomChart, GridComponent, TooltipComponent, LegendComponent, VisualMapComponent, CanvasRenderer])
 
-const allPurchases = computed(() => {
-  const purchases = []
-  store.filaments.forEach(filament => {
-    if (filament.purchases) {
-      filament.purchases.forEach(purchase => {
-        purchases.push({
-          ...purchase,
-          filament
-        })
-      })
-    }
-  })
-  return purchases
-})
+const selectedMonthColor = '#c2410c'
 
 const spendingOverTimeOption = computed(() => {
-  if (allPurchases.value.length === 0) return null
+  const purchases = filterPurchases(allPurchases.value, { except: ['month'] })
+  if (purchases.length === 0) return null
 
   // Group by YYYY-MM and sum price
   const monthlyMap = {}
-  allPurchases.value.forEach(p => {
-    const month = p.date ? p.date.substring(0, 7) : null
+  purchases.forEach(p => {
+    const month = monthKeyOf(p)
     if (month) {
       monthlyMap[month] = (monthlyMap[month] || 0) + p.price
     }
@@ -57,6 +56,10 @@ const spendingOverTimeOption = computed(() => {
 
   const sortedMonths = Object.keys(monthlyMap).sort()
   const monthlyValues = sortedMonths.map(m => monthlyMap[m])
+  const monthlySeriesData = sortedMonths.map((month, index) => ({
+    value: monthlyValues[index],
+    ...(month === purchaseFilters.month ? { itemStyle: { color: selectedMonthColor } } : {})
+  }))
 
   // Calculate cumulative running total
   let cumulative = 0
@@ -100,7 +103,7 @@ const spendingOverTimeOption = computed(() => {
       {
         name: 'Monthly Spend',
         type: 'bar',
-        data: monthlyValues,
+        data: monthlySeriesData,
         yAxisIndex: 0
       },
       {
@@ -113,6 +116,19 @@ const spendingOverTimeOption = computed(() => {
     ]
   }
 })
+
+function handleSpendingClick(params) {
+  if (/^\d{4}-(0[1-9]|1[0-2])$/.test(params.name)) {
+    toggleMonth(params.name)
+  }
+}
+
+function handleCalendarClick(params) {
+  const monthKey = params.value?.[4]
+  if (/^\d{4}-(0[1-9]|1[0-2])$/.test(monthKey)) {
+    toggleMonth(monthKey)
+  }
+}
 
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
@@ -135,15 +151,18 @@ const greenRamp = ['#ebedf0', '#9be9a8', '#40c463', '#30a14e', '#216e39']
 const blueRamp = ['#ebedf0', '#9ecae1', '#6baed6', '#3182bd', '#08519c']
 
 const calendarHeatmapOption = computed(() => {
-  if (allPurchases.value.length === 0) return null
+  const purchases = filterPurchases(allPurchases.value, { except: ['month'] })
+  const selectedMonth = purchaseFilters.month
+  if (purchases.length === 0) return null
 
   const costMap = {}
   const rollsMap = {}
   const yearsSet = new Set()
-  allPurchases.value.forEach(p => {
-    if (!p.date) return
-    const year = p.date.substring(0, 4)
-    const monthIdx = parseInt(p.date.substring(5, 7), 10) - 1
+  purchases.forEach(p => {
+    const monthKey = monthKeyOf(p)
+    if (!monthKey) return
+    const year = monthKey.substring(0, 4)
+    const monthIdx = parseInt(monthKey.substring(5, 7), 10) - 1
     yearsSet.add(year)
     const key = `${year}-${monthIdx}`
     costMap[key] = (costMap[key] || 0) + p.price
@@ -154,14 +173,15 @@ const calendarHeatmapOption = computed(() => {
   const maxCost = Math.max(...Object.values(costMap), 1)
   const maxRolls = Math.max(...Object.values(rollsMap), 1)
 
-  // data: [monthIdx, yearIdx, cost, rolls]
+  // data: [monthIdx, yearIdx, cost, rolls, monthKey]
   const data = []
   years.forEach((year, yi) => {
     for (let mi = 0; mi < 12; mi++) {
       const key = `${year}-${mi}`
       const cost = costMap[key] || 0
       const rolls = rollsMap[key] || 0
-      if (cost || rolls) data.push([mi, yi, cost, rolls])
+      const monthKey = `${year}-${String(mi + 1).padStart(2, '0')}`
+      if (cost || rolls) data.push([mi, yi, cost, rolls, monthKey])
     }
   })
 
@@ -196,9 +216,9 @@ const calendarHeatmapOption = computed(() => {
       type: 'custom',
       data: data,
       renderItem: (params, api) => {
-        const [mi, yi, cost, rolls] = api.value(0) !== undefined
-          ? [api.value(0), api.value(1), api.value(2), api.value(3)]
-          : [0, 0, 0, 0]
+        const [mi, yi, cost, rolls, monthKey] = api.value(0) !== undefined
+          ? [api.value(0), api.value(1), api.value(2), api.value(3), api.value(4)]
+          : [0, 0, 0, 0, null]
         const point = api.coord([mi, yi])
         const size = api.size([1, 1])
         const hw = size[0] / 2 - 1.5
@@ -224,19 +244,27 @@ const calendarHeatmapOption = computed(() => {
             style: { fill: rollsColor }
           })
         }
+        if (monthKey === selectedMonth) {
+          children.push({
+            type: 'rect',
+            shape: { x: x - hw, y: y - hh, width: hw * 2, height: hh * 2 },
+            style: { fill: 'transparent', stroke: selectedMonthColor, lineWidth: 3 }
+          })
+        }
 
         return { type: 'group', children }
       },
-      encode: { x: 0, y: 1, tooltip: [0, 1, 2, 3] }
+      encode: { x: 0, y: 1, tooltip: [0, 1, 2, 3, 4] }
     }]
   }
 })
 
 const brandTreemapOption = computed(() => {
-  if (allPurchases.value.length === 0) return null
+  const purchases = filterPurchases(allPurchases.value)
+  if (purchases.length === 0) return null
 
   const brandMap = {}
-  allPurchases.value.forEach(p => {
+  purchases.forEach(p => {
     const { brand, type, color } = p.filament
     if (!brandMap[brand]) brandMap[brand] = {}
     if (!brandMap[brand][type]) brandMap[brand][type] = {}
@@ -294,11 +322,12 @@ function hexToHsl(hex) {
 }
 
 const colorDistributionOption = computed(() => {
-  if (allPurchases.value.length === 0) return null
+  const purchases = filterPurchases(allPurchases.value)
+  if (purchases.length === 0) return null
 
   const colorRolls = {}
   const colorHex = {}
-  allPurchases.value.forEach(p => {
+  purchases.forEach(p => {
     const color = p.filament.color
     colorRolls[color] = (colorRolls[color] || 0) + p.rolls
     if (!colorHex[color]) colorHex[color] = p.filament.hexColor || '#999999'
