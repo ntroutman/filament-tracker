@@ -125,9 +125,17 @@ already accepts.
 already renders and dismisses generically, so `PurchaseFilterBar.vue` needs no
 template change — only the label/order logic in `usePurchaseFilters.js`.
 
-Dismissing `brand` also clears `type` and `color`, since "PLA Matte with no brand"
-isn't a state the treemap can be rooted at. Same for dismissing `type` clearing
-`color`.
+Each chip clears only its own dimension. An earlier draft cascaded — dismissing
+`brand` also cleared `type` and `color` — on the grounds that "PLA Matte in any
+brand" was not a state the treemap could be *rooted* at. Separating zoom from
+highlight removed that constraint: the state is now both drawable (it marks the
+PLA Matte tile in every brand) and useful (21 purchases across 4 brands in the
+live data, answering "how much PLA Matte do I buy regardless of brand"). Cascading
+would discard that answer on a single stray click.
+
+A treemap click is a different gesture and still replaces all three at once,
+because it means "the path I just navigated to" — clicking `Elegoo` sets brand and
+clears type and color by construction.
 
 ## Out of scope
 
@@ -150,6 +158,7 @@ serves a stale bundle baked into the Docker image).
    the treemap does **not** navigate. Donut keeps every slice.
 5. Combine with a month → both chips, intersection in the table.
 6. Dismiss each chip → outlines update, zoom stays exactly where you left it.
-7. Dismiss `brand` while `type`/`color` are set → all three clear together.
+7. Dismiss `brand` while `type`/`color` are set → only the brand chip goes; the
+   type/color chips stay, and the highlight moves to matching tiles in every brand.
 8. Zoom into a brand, then set a color from the donut → the view stays inside that
    brand; only the outlines change.

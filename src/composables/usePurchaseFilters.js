@@ -23,15 +23,13 @@ export function toggleColor(color) {
   purchaseFilters.color = purchaseFilters.color === color ? null : color
 }
 
+// Dimensions clear independently. They were once cascaded (clearing brand also
+// cleared type and color) because the treemap re-rooted to match the filters and
+// had no node for "PLA Matte in any brand". Now that selection is shown by
+// highlighting rather than navigation, that state is both drawable and useful —
+// it marks the PLA Matte tile in every brand.
 export function clearFilter(key) {
   purchaseFilters[key] = null
-
-  if (key === 'brand') {
-    purchaseFilters.type = null
-    purchaseFilters.color = null
-  } else if (key === 'type') {
-    purchaseFilters.color = null
-  }
 }
 
 export function clearAll() {
