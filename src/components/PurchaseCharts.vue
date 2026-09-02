@@ -18,7 +18,7 @@
     </v-col>
   </v-row>
   <v-row class="mb-6">
-    <v-col cols="12">
+    <v-col cols="12" md="6">
       <ChartCard
         title="Spending by Brand"
         :option="brandTreemapOption"
@@ -28,9 +28,7 @@
         @treemap-root-to-node="handleTreemapNavigation"
       />
     </v-col>
-  </v-row>
-  <v-row class="mb-6">
-    <v-col cols="12" md="6">
+    <v-col cols="12" md="3">
       <ChartCard
         title="Type Distribution"
         :option="typeDistributionOption"
@@ -38,7 +36,7 @@
         @chart-click="handleTypeClick"
       />
     </v-col>
-    <v-col cols="12" md="6">
+    <v-col cols="12" md="3">
       <ChartCard
         title="Color Distribution"
         :option="colorDistributionOption"
@@ -521,14 +519,18 @@ const typeDistributionOption = computed(() => {
     },
     series: [{
       type: 'pie',
-      radius: ['40%', '70%'],
+      // A tighter ring than the color donut's, because this one carries outside
+      // labels and shares a row at quarter width — they need somewhere to sit.
+      radius: ['32%', '52%'],
       center: ['50%', '50%'],
       avoidLabelOverlap: true,
       // Variant identity comes from the label, since hue only carries the family.
-      label: { show: true, fontSize: 11, formatter: '{b}' },
-      labelLine: { show: true, length: 6, length2: 6 },
+      // The labels double as click targets, which is what makes a one-roll sliver
+      // selectable at all.
+      label: { show: true, fontSize: 10, formatter: '{b}' },
+      labelLine: { show: true, length: 4, length2: 4 },
       emphasis: {
-        label: { fontSize: 13, fontWeight: 'bold' }
+        label: { fontSize: 12, fontWeight: 'bold' }
       },
       data: data
     }]
