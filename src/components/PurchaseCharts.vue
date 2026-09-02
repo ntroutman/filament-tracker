@@ -18,7 +18,7 @@
     </v-col>
   </v-row>
   <v-row class="mb-6">
-    <v-col cols="12">
+    <v-col cols="12" md="6">
       <ChartCard
         title="Spending by Brand"
         :option="brandTreemapOption"
@@ -28,9 +28,7 @@
         @treemap-root-to-node="handleTreemapNavigation"
       />
     </v-col>
-  </v-row>
-  <v-row class="mb-6">
-    <v-col cols="12" md="6">
+    <v-col cols="12" md="3">
       <ChartCard
         title="Type Distribution"
         :option="typeDistributionOption"
@@ -38,7 +36,7 @@
         @chart-click="handleTypeClick"
       />
     </v-col>
-    <v-col cols="12" md="6">
+    <v-col cols="12" md="3">
       <ChartCard
         title="Color Distribution"
         :option="colorDistributionOption"
@@ -525,6 +523,8 @@ const typeDistributionOption = computed(() => {
       center: ['50%', '50%'],
       avoidLabelOverlap: true,
       // Variant identity comes from the label, since hue only carries the family.
+      // The labels double as click targets, which is what makes a one-roll sliver
+      // selectable — its arc is under 3 degrees.
       label: { show: true, fontSize: 11, formatter: '{b}' },
       labelLine: { show: true, length: 6, length2: 6 },
       emphasis: {
