@@ -19,6 +19,10 @@ export function setTreemapPath({ brand, type, color }) {
   purchaseFilters.color = color
 }
 
+export function toggleType(type) {
+  purchaseFilters.type = purchaseFilters.type === type ? null : type
+}
+
 export function toggleColor(color) {
   purchaseFilters.color = purchaseFilters.color === color ? null : color
 }

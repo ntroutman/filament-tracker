@@ -18,7 +18,7 @@
     </v-col>
   </v-row>
   <v-row class="mb-6">
-    <v-col cols="12" md="6">
+    <v-col cols="12">
       <ChartCard
         title="Spending by Brand"
         :option="brandTreemapOption"
@@ -26,6 +26,16 @@
         @chart-click="handleTreemapClick"
         @treemap-zoom-to-node="handleTreemapNavigation"
         @treemap-root-to-node="handleTreemapNavigation"
+      />
+    </v-col>
+  </v-row>
+  <v-row class="mb-6">
+    <v-col cols="12" md="6">
+      <ChartCard
+        title="Type Distribution"
+        :option="typeDistributionOption"
+        clickable
+        @chart-click="handleTypeClick"
       />
     </v-col>
     <v-col cols="12" md="6">
@@ -47,7 +57,7 @@ import { GridComponent, TooltipComponent, LegendComponent, VisualMapComponent } 
 import { CanvasRenderer } from 'echarts/renderers'
 import ChartCard from './ChartCard.vue'
 import { addMonths, allPurchases, filterPurchases, monthKeyOf, monthRange } from '../composables/usePurchases.js'
-import { purchaseFilters, setTreemapPath, toggleColor, toggleMonth } from '../composables/usePurchaseFilters.js'
+import { purchaseFilters, setTreemapPath, toggleColor, toggleMonth, toggleType } from '../composables/usePurchaseFilters.js'
 
 use([BarChart, LineChart, HeatmapChart, TreemapChart, PieChart, CustomChart, GridComponent, TooltipComponent, LegendComponent, VisualMapComponent, CanvasRenderer])
 
@@ -446,6 +456,88 @@ const colorDistributionOption = computed(() => {
 function handleColorClick(params) {
   if (params.componentType === 'series' && params.seriesType === 'pie' && typeof params.name === 'string') {
     toggleColor(params.name)
+  }
+}
+
+// Filament types have no inherent color the way filament colors do, and there are
+// more types (10 and growing) than any categorical palette can keep apart. So hue
+// carries the FAMILY — every PLA variant is blue, every PETG orange — and the
+// variant is read from the label, not the color. Three hues rather than ten also
+// clears the strict all-pairs colorblind check in both light and dark.
+const TYPE_FAMILY_COLORS = [
+  [/^PLA/i, '#2a78d6'],
+  [/^PETG/i, '#eb6834'],
+  [/^(ASA|ABS)/i, '#1baf7a']
+]
+const TYPE_FALLBACK_COLOR = '#8a8a85'
+
+function typeFamilyColor(type) {
+  const match = TYPE_FAMILY_COLORS.find(([pattern]) => pattern.test(type))
+  return match ? match[1] : TYPE_FALLBACK_COLOR
+}
+
+const typeDistributionOption = computed(() => {
+  const purchases = filterPurchases(allPurchases.value, { except: ['type'] })
+  if (purchases.length === 0) return null
+
+  const typeRolls = {}
+  purchases.forEach(p => {
+    const type = p.filament.type
+    typeRolls[type] = (typeRolls[type] || 0) + p.rolls
+  })
+
+  // Biggest family first, its variants biggest-first within it, so each family is
+  // one contiguous arc. Ordering by family TOTAL rather than by hue keeps a
+  // two-roll outlier like ASA from opening the chart.
+  const familyRolls = {}
+  Object.entries(typeRolls).forEach(([name, value]) => {
+    const family = typeFamilyColor(name)
+    familyRolls[family] = (familyRolls[family] || 0) + value
+  })
+
+  const data = Object.entries(typeRolls)
+    .map(([name, value]) => ({ name, value, _color: typeFamilyColor(name) }))
+    .sort((a, b) =>
+      familyRolls[b._color] - familyRolls[a._color] ||
+      a._color.localeCompare(b._color) ||
+      b.value - a.value
+    )
+    .map(({ name, value, _color }) => ({
+      name,
+      value,
+      itemStyle: {
+        color: _color,
+        // A 2px surface-coloured gap keeps same-family neighbours legible as
+        // separate slices when they share a hue.
+        borderColor: '#fff',
+        borderWidth: 2,
+        ...(name === purchaseFilters.type ? { borderColor: selectedColor, borderWidth: 4 } : {})
+      }
+    }))
+
+  return {
+    tooltip: {
+      formatter: (params) => `${params.name}<br/>${params.value} roll${params.value !== 1 ? 's' : ''} (${params.percent}%)`
+    },
+    series: [{
+      type: 'pie',
+      radius: ['40%', '70%'],
+      center: ['50%', '50%'],
+      avoidLabelOverlap: true,
+      // Variant identity comes from the label, since hue only carries the family.
+      label: { show: true, fontSize: 11, formatter: '{b}' },
+      labelLine: { show: true, length: 6, length2: 6 },
+      emphasis: {
+        label: { fontSize: 13, fontWeight: 'bold' }
+      },
+      data: data
+    }]
+  }
+})
+
+function handleTypeClick(params) {
+  if (params.componentType === 'series' && params.seriesType === 'pie' && typeof params.name === 'string') {
+    toggleType(params.name)
   }
 }
 </script>
