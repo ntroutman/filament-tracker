@@ -420,10 +420,12 @@ const colorDistributionOption = computed(() => {
   if (purchases.length === 0) return null
 
   const colorRolls = {}
+  const colorPrice = {}
   const colorHex = {}
   purchases.forEach(p => {
     const color = p.filament.color
     colorRolls[color] = (colorRolls[color] || 0) + p.rolls
+    colorPrice[color] = (colorPrice[color] || 0) + p.price
     if (!colorHex[color]) colorHex[color] = p.filament.hexColor || '#999999'
   })
 
@@ -431,6 +433,7 @@ const colorDistributionOption = computed(() => {
     .map(([name, value]) => ({
       name,
       value,
+      price: colorPrice[name],
       itemStyle: {
         color: colorHex[name],
         ...(name === purchaseFilters.color ? { borderColor: selectedColor, borderWidth: 4 } : {})
@@ -447,7 +450,7 @@ const colorDistributionOption = computed(() => {
 
   return {
     tooltip: {
-      formatter: (params) => `${params.name}<br/>${params.value} rolls (${params.percent}%)`
+      formatter: (params) => `${params.name}<br/>$${params.data.price.toFixed(2)} · ${params.value} roll${params.value !== 1 ? 's' : ''} (${params.percent}%)`
     },
     series: [{
       type: 'pie',
@@ -491,9 +494,11 @@ const typeDistributionOption = computed(() => {
   if (purchases.length === 0) return null
 
   const typeRolls = {}
+  const typePrice = {}
   purchases.forEach(p => {
     const type = p.filament.type
     typeRolls[type] = (typeRolls[type] || 0) + p.rolls
+    typePrice[type] = (typePrice[type] || 0) + p.price
   })
 
   // Biggest family first, its variants biggest-first within it, so each family is
@@ -515,6 +520,7 @@ const typeDistributionOption = computed(() => {
     .map(({ name, value, _color }) => ({
       name,
       value,
+      price: typePrice[name],
       itemStyle: {
         color: _color,
         // A 2px surface-coloured gap keeps same-family neighbours legible as
@@ -527,7 +533,7 @@ const typeDistributionOption = computed(() => {
 
   return {
     tooltip: {
-      formatter: (params) => `${params.name}<br/>${params.value} roll${params.value !== 1 ? 's' : ''} (${params.percent}%)`
+      formatter: (params) => `${params.name}<br/>$${params.data.price.toFixed(2)} · ${params.value} roll${params.value !== 1 ? 's' : ''} (${params.percent}%)`
     },
     series: [{
       type: 'pie',
