@@ -109,6 +109,16 @@
         </div>
       </template>
       
+      <template v-slot:item.cardPrinted="{ item }">
+        <div class="d-flex align-center">
+          <v-btn :icon="item.cardPrinted ? 'mdi-checkbox-marked' : 'mdi-checkbox-blank-outline'"
+                 size="x-small" variant="text" :color="item.cardPrinted ? 'success' : undefined"
+                 @click="store.setCardPrinted(item.id, !item.cardPrinted)" />
+          <button-with-tool-tip @click="openCardDialog(item)" tip="Download card" icon="mdi-download"
+                                size="xsmall" variant="plain" />
+        </div>
+      </template>
+
       <template v-slot:item.actions="{ item }">
         <button-with-tool-tip @click="openDetailsDialog(item)" tip="Details" icon="mdi-eye" size="xsmall" variant="plain" class="mr-2" />
         <button-with-tool-tip @click="confirmDelete(item)" tip="Delete" icon="mdi-delete" size="xsmall" variant="plain" color="error" />
@@ -365,6 +375,7 @@ const headers = [
   {title: 'Color', key: 'color', sortable: true},
   {title: 'Sealed', key: 'sealed'},
   {title: 'Open roll', key: 'stockKey'},
+  {title: 'Card', key: 'cardPrinted'},
   {title: 'Rolls', key: 'totalRolls', sortable: true},
   {title: 'Actions', key: 'actions', sortable: false}
 ]
@@ -436,6 +447,10 @@ function openLabel(item) {
   if (!item.stock) return '\u2014'
   const state = OPEN_STATES.find(s => s.value === item.stock.open)
   return state ? state.title : 'None'
+}
+
+function openCardDialog(item) {
+  // Task 7 wires this to the card dialog.
 }
 
 function setOpen(item, value) {

@@ -1,4 +1,5 @@
 import { reactive } from 'vue'
+import { matchesCardRow } from '../composables/useCards.js'
 
 const API_BASE = '/api'
 
@@ -167,13 +168,18 @@ export const store = reactive({
   
   importCSV(csvText) {
     try {
-      const lines = csvText.trim().split('\n')
+      const lines = csvText.trim().split(/\r?\n/)
       if (lines.length < 2) return
       
       const headers = lines[0].split(',').map(h => h.trim().replace(/"/g, ''))
       const headerLower = headers.map(h => h.toLowerCase())
       
-      if (headerLower.includes('filament') && headerLower.includes('color')) {
+      const isCardList = ['brand', 'material', 'material_type', 'color', 'printed']
+        .every(h => headerLower.includes(h))
+
+      if (isCardList) {
+        this.importCardList(lines, headers)
+      } else if (headerLower.includes('filament') && headerLower.includes('color')) {
         this.importFilamentTable(lines, headers)
       } else if ((headerLower.includes('sample_id') || headerLower.includes('sample id')) && headerLower.includes('volume')) {
         this.importFlushTable(lines, headers)
@@ -185,6 +191,31 @@ export const store = reactive({
     }
   },
   
+  importCardList(lines, headers) {
+    const keys = headers.map(h => h.toLowerCase())
+    let matched = 0
+    const unmatched = []
+    for (let i = 1; i < lines.length; i++) {
+      const values = lines[i].split(',').map(v => v.trim().replace(/"/g, ''))
+      const row = {}
+      keys.forEach((key, index) => {
+        row[key] = values[index] || ''
+      })
+      if (!row.printed) continue
+
+      const filament = this.filaments.find(f => matchesCardRow(f, row))
+      if (filament) {
+        filament.cardPrinted = true
+        matched++
+      } else {
+        unmatched.push(`${row.brand} ${row.material} ${row.material_type} ${row.color}`.replace(/\s+/g, ' ').trim())
+      }
+    }
+    alert(`Card list imported\n${matched} matched\n${unmatched.length} unmatched` +
+      (unmatched.length ? `:\n${unmatched.join('\n')}` : ''))
+    return { matched, unmatched }
+  },
+
   importFilamentTable(lines, headers) {
     for (let i = 1; i < lines.length; i++) {
       const values = lines[i].split(',').map(v => v.trim().replace(/"/g, ''))
