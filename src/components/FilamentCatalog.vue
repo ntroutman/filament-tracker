@@ -1,5 +1,7 @@
 <template>
   <div>
+    <buy-soon @select="filament => openDetailsDialog(filament)" />
+
     <!-- Filament Browse Card -->
     <v-card class="mb-6">
       <v-card-title>Browse Filament</v-card-title>
@@ -295,6 +297,7 @@
 import {computed, ref} from 'vue'
 import {store} from '../stores/filamentStore.js'
 import ButtonWithToolTip from "@/components/ButtonWithToolTip.vue";
+import BuySoon from "@/components/BuySoon.vue";
 import EditPurchaseDialog from "@/components/EditPurchaseDialog.vue";
 import ConfirmDeleteDialog from "@/components/ConfirmDeleteDialog.vue";
 import { OPEN_STATES, stockSortKey } from '../composables/useStock.js'
