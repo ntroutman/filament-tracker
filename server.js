@@ -3,6 +3,7 @@ import { Level } from 'level'
 import cors from 'cors'
 import { fileURLToPath } from 'url'
 import { dirname, join } from 'path'
+import { readFile } from 'fs/promises'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
@@ -14,6 +15,18 @@ app.use(express.json())
 
 // Serve built frontend static files
 app.use(express.static(join(__dirname, 'dist')))
+
+// Card template is bind-mounted read-only at runtime; never shipped in the repo
+app.get('/api/card-template', async (req, res) => {
+  const path = process.env.CARD_TEMPLATE_PATH ?? '/app/card-template/filament-card.openscad'
+  try {
+    const text = await readFile(path, 'utf8')
+    res.type('text/plain').send(text)
+  } catch (err) {
+    if (err.code === 'ENOENT') return res.status(404).json({ error: 'card template not mounted' })
+    res.status(500).json({ error: err.message })
+  }
+})
 
 // Get value by key
 app.get('/api/:key', async (req, res) => {

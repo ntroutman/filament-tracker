@@ -38,3 +38,7 @@ Thumbs.db
 *.db
 .beads-credential-key
 .beads/proxieddb/
+
+# Card template is license-restricted; never commit
+*.openscad
+*.scad
