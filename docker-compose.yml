@@ -5,7 +5,7 @@ services:
       - "53721:53721"
     volumes:
       - ./data:/app/data
-      - ../filament-cards/filament-card.openscad:/app/card-template/filament-card.openscad:ro
+      - ../filament-cards:/app/card-template:ro
     environment:
       - CARD_TEMPLATE_PATH=/app/card-template/filament-card.openscad
     restart: always

@@ -31,10 +31,20 @@ build produced `index-HEqKe-Cq.js`, and none of that session's new code
 (`filterPurchases`, `activeChips`) appeared in the bundle 53721 served.
 
 Note *why* a local build does not fix this: `docker-compose.yml` bind-mounts only
-`./data`, so `dist/` is **baked into the image** at image-build time. `npx vite build`
+`./data` and the card template (below), so `dist/` is **baked into the image** at image-build time. `npx vite build`
 updates your working tree and changes nothing about what 53721 serves. Getting a
 change onto 53721 means `./rebuild.sh` (down, rebuild image, up) — slow, and rarely
 what you want mid-iteration. Use 5174 instead.
+
+## Sample-card template
+
+The card template is bind-mounted read-only from the sibling `../filament-cards`
+checkout (`../filament-cards:/app/card-template:ro`). **Never copy it into this repo
+or commit it.** The repo is public and the template's license forbids hosting it;
+`.gitignore` guards `*.scad` / `*.openscad`. `server.js` serves it, so `server.js`
+changes need `./rebuild.sh`. The first card render in the dev server can trigger a
+one-time Vite dependency reload unless `optimizeDeps` in `vite.config.js` covers
+`openscad-wasm-prebuilt` (it does now; keep it there).
 
 ## Restart the dev server after changing files Vite does not hot-reload
 

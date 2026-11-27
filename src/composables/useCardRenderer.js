@@ -1,4 +1,5 @@
 const FONT_FILES = ['LiberationSans-Regular.ttf', 'LiberationSans-Bold.ttf']
+const FONT_TYPES = ['font/ttf', 'font/sfnt', 'application/x-font-ttf', 'application/octet-stream']
 
 let worker = null
 let template = null
@@ -24,6 +25,10 @@ async function loadTemplate() {
   if (res.status !== 200) {
     throw fail('NO_TEMPLATE', 'Card template not available', `HTTP ${res.status}: ${await res.text()}`)
   }
+  // An old container falls through to /api/:key and returns JSON, not the template.
+  if (!(res.headers.get('content-type') || '').includes('text/plain')) {
+    throw fail('NO_TEMPLATE', 'Card template not available', `Unexpected content-type: ${res.headers.get('content-type')}`)
+  }
   template = await res.text()
   return template
 }
@@ -39,6 +44,10 @@ async function loadFonts() {
       throw fail('NO_FONTS', `Font ${name} could not be loaded`, String(e))
     }
     if (!res.ok) throw fail('NO_FONTS', `Font ${name} could not be loaded`, `HTTP ${res.status}`)
+    const type = res.headers.get('content-type') || ''
+    if (!FONT_TYPES.some(t => type.includes(t))) {
+      throw fail('NO_FONTS', `Font ${name} could not be loaded`, `Unexpected content-type: ${type}`)
+    }
     loaded[name] = await res.arrayBuffer()
   }
   fonts = loaded

@@ -4,8 +4,8 @@
       <v-card-title>Sample Card</v-card-title>
       <v-card-text>
         <v-text-field v-for="f in FIELDS" :key="f.key" :label="f.label"
-                      :model-value="fields[f.key]" @update:model-value="v => fields[f.key] = v.toUpperCase()"
-                      :disabled="rendering" density="compact" />
+                      :model-value="fields[f.key]" @update:model-value="v => fields[f.key] = v"
+                      :disabled="rendering" density="compact" class="upper-input" />
         <v-alert v-if="error" type="error" variant="tonal" density="compact">
           <div>{{ errorMessage }}</div>
           <pre v-if="error.detail && error.code !== 'NO_TEMPLATE'" class="text-caption mt-2 error-detail">{{ error.detail }}</pre>
@@ -17,7 +17,7 @@
                     density="compact" hide-details class="ml-2" />
         <v-spacer></v-spacer>
         <v-btn @click="visible = false">Close</v-btn>
-        <v-btn color="primary" prepend-icon="mdi-download" :loading="rendering" :disabled="rendering"
+        <v-btn color="primary" prepend-icon="mdi-download" :loading="rendering" :disabled="rendering || !canDownload"
                @click="download">
           Download STL
         </v-btn>
@@ -51,6 +51,8 @@ const fields = reactive({ color: '', brand: '', materialType: '', material: '' }
 const rendering = ref(false)
 const error = ref(null)
 
+const canDownload = computed(() => FIELDS.every(f => (fields[f.key] || '').trim() !== ''))
+
 const errorMessage = computed(() => {
   if (!error.value) return ''
   if (error.value.code === 'NO_TEMPLATE') {
@@ -75,7 +77,7 @@ async function download() {
   rendering.value = true
   error.value = null
   try {
-    const values = { ...fields }
+    const values = Object.fromEntries(FIELDS.map(f => [f.key, (fields[f.key] || '').toUpperCase()]))
     const blob = await renderCard(values)
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
@@ -94,6 +96,10 @@ async function download() {
 </script>
 
 <style scoped>
+.upper-input :deep(input) {
+  text-transform: uppercase;
+}
+
 .error-detail {
   white-space: pre-wrap;
   max-height: 160px;
