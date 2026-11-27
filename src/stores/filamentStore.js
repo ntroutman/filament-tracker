@@ -83,6 +83,38 @@ export const store = reactive({
       saveToStorage()
     }
   },
+
+  setStock(id, sealed, open) {
+    const filament = this.getFilamentById(id)
+    if (filament) {
+      filament.stock = { sealed: Math.max(0, Number(sealed)), open }
+      saveToStorage()
+    }
+  },
+
+  openNextRoll(id) {
+    const filament = this.getFilamentById(id)
+    if (filament && filament.stock && filament.stock.sealed > 0) {
+      filament.stock = { sealed: filament.stock.sealed - 1, open: 'mostly-full' }
+      saveToStorage()
+    }
+  },
+
+  setNoRestock(id, value) {
+    const filament = this.getFilamentById(id)
+    if (filament) {
+      filament.noRestock = Boolean(value)
+      saveToStorage()
+    }
+  },
+
+  setCardPrinted(id, value) {
+    const filament = this.getFilamentById(id)
+    if (filament) {
+      filament.cardPrinted = Boolean(value)
+      saveToStorage()
+    }
+  },
   
   deleteFilament(id) {
     this.filaments = this.filaments.filter(f => f.id !== id)
