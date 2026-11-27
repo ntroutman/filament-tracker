@@ -208,6 +208,18 @@ console.log("ok")'
   - With the compose mount commented out (`docker compose up -d`), the error is the template-not-found message. Restore the mount afterward.
 - [ ] **Step 7:** Commit: `feat: render filament card STLs in the browser`.
 
+### Task 7b: Move delete into the details dialog
+
+Requested by Nathaniel mid-execution: "delete action should get hidden on the 'view' card only, not out in the open."
+
+**Files:**
+- Modify: `src/components/FilamentCatalog.vue`
+
+- [ ] **Step 1:** Remove the `mdi-delete` button from the table's `item.actions` slot. Keep Details and Add Purchase.
+- [ ] **Step 2:** In the details dialog, add a "Delete filament" button (`color="error"`, `variant="text"`, `mdi-delete` icon) to `v-card-actions`, rendered only when `!isEditMode`, on the left before the spacer. It calls the existing `confirmDelete(filament)` with the store filament (`store.getFilamentById(detailsData.id)`). After the delete is confirmed, close the details dialog too.
+- [ ] **Step 3:** Run `npx vite build`. Expected: the build succeeds. Then check at http://localhost:5174: rows show no trash icon; the dialog in view mode shows Delete, and edit mode does not; confirming the delete removes the filament and closes both dialogs.
+- [ ] **Step 4:** Commit: `feat: move filament delete into the details dialog`.
+
 ### Task 8: Final check
 
 - [ ] **Step 1:** Run `npx vite build`, then `./rebuild.sh`. On http://localhost:53721, confirm a card download works from the built image.
