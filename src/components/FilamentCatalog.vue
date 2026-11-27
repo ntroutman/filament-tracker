@@ -300,6 +300,8 @@
       :purchase="editPurchaseData.purchase"
       @save="saveEditPurchase"
     />
+
+    <CardDialog v-model="showCardDialog" :filament="cardFilament" />
   </div>
 </template>
 
@@ -310,6 +312,7 @@ import ButtonWithToolTip from "@/components/ButtonWithToolTip.vue";
 import BuySoon from "@/components/BuySoon.vue";
 import EditPurchaseDialog from "@/components/EditPurchaseDialog.vue";
 import ConfirmDeleteDialog from "@/components/ConfirmDeleteDialog.vue";
+import CardDialog from "@/components/CardDialog.vue";
 import { OPEN_STATES, stockSortKey } from '../composables/useStock.js'
 import { formatDate, getLocalDateString } from '../composables/useFormatting.js'
 
@@ -365,6 +368,8 @@ const deletePurchaseData = ref({
 })
 
 const showEditPurchaseDialog = ref(false)
+const showCardDialog = ref(false)
+const cardFilament = ref(null)
 const editPurchaseData = ref({
   purchase: null
 })
@@ -450,7 +455,8 @@ function openLabel(item) {
 }
 
 function openCardDialog(item) {
-  // Task 7 wires this to the card dialog.
+  cardFilament.value = store.getFilamentById(item.id)
+  showCardDialog.value = true
 }
 
 function setOpen(item, value) {
