@@ -1,7 +1,7 @@
 <template>
   <v-app>
     <v-app-bar color="primary" dark>
-      <v-app-bar-title>Filament Flush Volume Tracker</v-app-bar-title>
+      <v-app-bar-title>Filament Tracker</v-app-bar-title>
       <v-spacer></v-spacer>
       <input
         ref="csvInput"
