@@ -68,6 +68,42 @@
       }"
           />
           <div>{{ item.color }}</div>
+          <v-tooltip v-if="item.noRestock" text="Don't restock" location="top">
+            <template v-slot:activator="{ props }">
+              <v-icon v-bind="props" icon="mdi-cart-off" size="small" class="text-medium-emphasis" />
+            </template>
+          </v-tooltip>
+        </div>
+      </template>
+
+      <template v-slot:item.sealed="{ item }">
+        <span v-if="item.sealed === null" class="text-medium-emphasis">
+          &mdash;
+          <v-btn icon="mdi-plus" size="x-small" variant="text" @click="store.setStock(item.id, 1, null)" />
+        </span>
+        <div v-else class="d-flex align-center">
+          <v-btn icon="mdi-minus" size="x-small" variant="text" :disabled="item.sealed === 0"
+                 @click="store.setStock(item.id, item.sealed - 1, item.stock.open)" />
+          <span class="mx-1">{{ item.sealed }}</span>
+          <v-btn icon="mdi-plus" size="x-small" variant="text"
+                 @click="store.setStock(item.id, item.sealed + 1, item.stock.open)" />
+        </div>
+      </template>
+
+      <template v-slot:item.stockKey="{ item }">
+        <div class="d-flex align-center">
+          <v-menu>
+            <template v-slot:activator="{ props }">
+              <v-btn v-bind="props" size="small" variant="text">{{ openLabel(item) }}</v-btn>
+            </template>
+            <v-list density="compact">
+              <v-list-item v-for="s in OPEN_STATES" :key="s.value" :title="s.title"
+                           @click="setOpen(item, s.value)" />
+              <v-list-item title="None" @click="setOpen(item, null)" />
+            </v-list>
+          </v-menu>
+          <button-with-tool-tip v-if="item.sealed > 0" @click="store.openNextRoll(item.id)" tip="Open next roll"
+                                icon="mdi-package-variant" size="xsmall" variant="plain" />
         </div>
       </template>
       
@@ -118,6 +154,15 @@
               </div>
             </div>
           </div>
+
+          <v-switch
+            label="Don't restock"
+            color="primary"
+            density="compact"
+            hide-details
+            :model-value="detailsData.noRestock"
+            @update:model-value="setDetailsNoRestock"
+          ></v-switch>
           
           <!-- Purchases Section -->
           <v-divider class="my-4"></v-divider>
@@ -252,6 +297,7 @@ import {store} from '../stores/filamentStore.js'
 import ButtonWithToolTip from "@/components/ButtonWithToolTip.vue";
 import EditPurchaseDialog from "@/components/EditPurchaseDialog.vue";
 import ConfirmDeleteDialog from "@/components/ConfirmDeleteDialog.vue";
+import { OPEN_STATES, stockSortKey } from '../composables/useStock.js'
 import { formatDate, getLocalDateString } from '../composables/useFormatting.js'
 
 const brand = ref('')
@@ -267,6 +313,7 @@ const detailsData = ref({
   type: '',
   color: '',
   hexColor: '#000000',
+  noRestock: false,
   purchases: []
 })
 
@@ -313,6 +360,8 @@ const headers = [
   {title: 'Brand', key: 'brand'},
   {title: 'Type', key: 'type'},
   {title: 'Color', key: 'color', sortable: true},
+  {title: 'Sealed', key: 'sealed'},
+  {title: 'Open roll', key: 'stockKey'},
   {title: 'Rolls', key: 'totalRolls', sortable: true},
   {title: 'Actions', key: 'actions', sortable: false}
 ]
@@ -335,6 +384,8 @@ const filteredFilaments = computed(() => {
   // Add computed totalRolls property for sorting
   return filtered.map(filament => ({
     ...filament,
+    sealed: filament.stock ? filament.stock.sealed : null,
+    stockKey: stockSortKey(filament),
     totalRolls: filament.purchases?.reduce((sum, p) => sum + p.rolls, 0) || 0
   }))
 })
@@ -371,10 +422,26 @@ function openDetailsDialog(filament) {
     type: filament.type,
     color: filament.color,
     hexColor: filament.hexColor,
+    noRestock: Boolean(filament.noRestock),
     purchases: [...(filament.purchases || [])]
   }
   isEditMode.value = false
   showDetailsDialog.value = true
+}
+
+function openLabel(item) {
+  if (!item.stock) return '\u2014'
+  const state = OPEN_STATES.find(s => s.value === item.stock.open)
+  return state ? state.title : 'None'
+}
+
+function setOpen(item, value) {
+  store.setStock(item.id, item.stock ? item.stock.sealed : 0, value)
+}
+
+function setDetailsNoRestock(value) {
+  detailsData.value.noRestock = Boolean(value)
+  store.setNoRestock(detailsData.value.id, value)
 }
 
 function toggleEditMode() {
