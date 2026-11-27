@@ -121,7 +121,6 @@
 
       <template v-slot:item.actions="{ item }">
         <button-with-tool-tip @click="openDetailsDialog(item)" tip="Details" icon="mdi-eye" size="xsmall" variant="plain" class="mr-2" />
-        <button-with-tool-tip @click="confirmDelete(item)" tip="Delete" icon="mdi-delete" size="xsmall" variant="plain" color="error" />
         <button-with-tool-tip @click="openPurchaseDialog(item)" tip="Add Purchase" icon="mdi-plus" size="xsmall" variant="plain" color="primary" />
       </template>
     </v-data-table>
@@ -232,6 +231,7 @@
         </v-card-text>
         
         <v-card-actions>
+          <v-btn v-if="!isEditMode" @click="confirmDelete(store.getFilamentById(detailsData.id))" color="error" variant="text" prepend-icon="mdi-delete">Delete filament</v-btn>
           <v-spacer></v-spacer>
           <v-btn @click="showDetailsDialog = false">Close</v-btn>
           <v-btn v-if="isEditMode" @click="saveEdit" color="primary">Save Changes</v-btn>
@@ -506,6 +506,7 @@ function confirmDelete(filament) {
 function deleteFilament() {
   store.deleteFilament(deleteData.value.filament.id)
   showDeleteDialog.value = false
+  showDetailsDialog.value = false
 }
 
 function openPurchaseDialog(item) {
