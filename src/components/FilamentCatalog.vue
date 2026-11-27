@@ -15,6 +15,7 @@
                   label="Brand (e.g., Bambu, Elegoo)"
                   required
                   autocomplete="off"
+                  clearable
               ></v-combobox>
             </v-col>
             <v-col cols="12" md="3">
@@ -24,6 +25,7 @@
                   label="Type (e.g., PLA Basic, PETG)"
                   required
                   autocomplete="off"
+                  clearable
               ></v-combobox>
             </v-col>
             <v-col cols="12" md="3">
@@ -33,6 +35,7 @@
                   label="Color"
                   required
                   autocomplete="off"
+                  clearable
               ></v-combobox>
             </v-col>
             <v-col cols="12" md="3">
@@ -316,9 +319,9 @@ import CardDialog from "@/components/CardDialog.vue";
 import { OPEN_STATES, stockSortKey } from '../composables/useStock.js'
 import { formatDate, getLocalDateString } from '../composables/useFormatting.js'
 
-const brand = ref('')
-const type = ref('')
-const color = ref('')
+const brand = ref(null)
+const type = ref(null)
+const color = ref(null)
 const hexColor = ref('#000000')
 
 const showDetailsDialog = ref(false)
@@ -424,7 +427,7 @@ const uniqueColors = computed(() =>
 function addFilament() {
   if (!brand.value || !type.value || !color.value) return
   const filamentId = store.addFilament(brand.value, type.value, color.value, hexColor.value)
-  brand.value = type.value = color.value = ''
+  brand.value = type.value = color.value = null
   hexColor.value = '#000000'
   
   // Open details dialog for the newly added filament
