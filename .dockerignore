@@ -4,3 +4,5 @@ data
 .git
 *.md
 docs
+.claude
+**/node_modules
