@@ -3,7 +3,7 @@
     <v-card class="mb-6">
       <v-card-title>Add Flush Volume Data</v-card-title>
       <v-card-text>
-        <v-form @submit.prevent="addFlushData" v-if="store.filaments.length >= 2">
+        <v-form @submit.prevent="addFlushData" v-if="store.activeFilaments.length >= 2">
           <v-row>
             <v-col cols="12" md="6">
               <FilamentSelect v-model="fromId" label="FROM filament" clearable required />
@@ -41,7 +41,7 @@
     </v-card>
     
     <v-data-table
-      v-if="store.flushData.length"
+      v-if="store.activeFlushData.length"
       :headers="headers"
       :items="flushDataWithFilaments"
       :items-per-page="25"
@@ -144,7 +144,7 @@ const headers = [
 ]
 
 const flushDataWithFilaments = computed(() => {
-  let filtered = store.flushData
+  let filtered = store.activeFlushData
   
   // Filter by FROM filament if selected
   if (fromId.value) {

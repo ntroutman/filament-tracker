@@ -4,7 +4,7 @@ import { purchaseFilters } from './usePurchaseFilters.js'
 
 export const allPurchases = computed(() => {
   const purchases = []
-  store.filaments.forEach(filament => {
+  store.activeFilaments.forEach(filament => {
     if (filament.purchases) {
       filament.purchases.forEach(purchase => {
         purchases.push({

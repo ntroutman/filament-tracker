@@ -2,12 +2,12 @@
   <div>
     <h2>From/To Pivot Table</h2>
     
-    <div v-if="store.filaments.length">
+    <div v-if="store.activeFilaments.length">
       <h3>Select Filaments:</h3>
       <div style="margin-bottom: 20px;">
         <v-combobox
           v-model="selectedFilaments"
-          :items="store.filaments"
+          :items="store.activeFilaments"
           :custom-filter="filamentFilter"
           :item-title="getFilamentDisplayName"
           label="Select filaments for pivot table"

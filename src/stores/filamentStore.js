@@ -25,13 +25,62 @@ async function saveToStorage() {
   }
 }
 
+const clean = (s) => String(s ?? '').trim()
+const sameName = (a, b) => clean(a).toLowerCase() === clean(b).toLowerCase()
+
+// Ids are opaque once assigned; brand-type-color is only the starting point.
+// Deleted filaments keep their ids, so they still count as taken.
+function uniqueFilamentId(filaments, brand, type, color) {
+  const base = `${brand}-${type}-${color}`
+  const taken = new Set(filaments.map(f => f.id))
+  if (!taken.has(base)) return base
+  let n = 2
+  while (taken.has(`${base}-${n}`)) n++
+  return `${base}-${n}`
+}
+
+// A repeated id makes every by-id operation hit several filaments at once
+// (one delete once removed four). Keep the first and give later ones new ids.
+// Flush entries pointing at a repeated id stay with the first filament.
+export function dedupeFilamentIds(filaments) {
+  const seen = new Set()
+  const renamed = []
+  for (const f of filaments) {
+    if (seen.has(f.id)) {
+      const oldId = f.id
+      f.id = uniqueFilamentId(filaments, clean(f.brand), clean(f.type), clean(f.color))
+      renamed.push({ from: oldId, to: f.id })
+    }
+    seen.add(f.id)
+  }
+  return renamed
+}
+
 export const store = reactive({
   filaments: [],
   flushData: [],
   nextSampleId: 1,
-  
+
+  get activeFilaments() {
+    return this.filaments.filter(f => !f.deletedAt)
+  },
+
+  // Flush entries whose filaments are both live; a deleted filament's entries are
+  // kept for restore but hidden everywhere else.
+  get activeFlushData() {
+    const live = new Set(this.activeFilaments.map(f => f.id))
+    return this.flushData.filter(f => live.has(f.fromId) && live.has(f.toId))
+  },
+
+  findActiveFilament(brand, type, color) {
+    return this.activeFilaments.find(f =>
+      sameName(f.brand, brand) && sameName(f.type, type) && sameName(f.color, color))
+  },
+
   addFilament(brand, type, color, hexColor = '#000000') {
-    const id = `${brand}-${type}-${color}`
+    brand = clean(brand); type = clean(type); color = clean(color)
+    if (!brand || !type || !color) return null
+    const id = uniqueFilamentId(this.filaments, brand, type, color)
     this.filaments.push({ id, brand, type, color, hexColor, purchases: [] })
     saveToStorage()
     return id
@@ -117,11 +166,21 @@ export const store = reactive({
     }
   },
   
+  // Soft delete: the filament and its flush entries stay in storage and can be restored.
   deleteFilament(id) {
-    this.filaments = this.filaments.filter(f => f.id !== id)
-    // Also remove any flush data for this filament
-    this.flushData = this.flushData.filter(f => f.fromId !== id && f.toId !== id)
-    saveToStorage()
+    const filament = this.getFilamentById(id)
+    if (filament) {
+      filament.deletedAt = new Date().toISOString()
+      saveToStorage()
+    }
+  },
+
+  restoreFilament(id) {
+    const filament = this.getFilamentById(id)
+    if (filament) {
+      delete filament.deletedAt
+      saveToStorage()
+    }
   },
   
   addFlushData(fromId, toId, volume, retraction = 'Long (18mm)') {
@@ -251,13 +310,9 @@ export const store = reactive({
       const fromFilament = this.parseFilament(row.FROM)
       
       if (toFilament && fromFilament) {
-        // Add filaments if they don't exist
-        this.addFilamentIfNotExists(toFilament.brand, toFilament.type, toFilament.color)
-        this.addFilamentIfNotExists(fromFilament.brand, fromFilament.type, fromFilament.color)
-        
-        // Add flush data
-        const fromId = `${fromFilament.brand}-${fromFilament.type}-${fromFilament.color}`
-        const toId = `${toFilament.brand}-${toFilament.type}-${toFilament.color}`
+        const toId = this.addFilamentIfNotExists(toFilament.brand, toFilament.type, toFilament.color)
+        const fromId = this.addFilamentIfNotExists(fromFilament.brand, fromFilament.type, fromFilament.color)
+        if (!toId || !fromId) continue
         const sampleId = parseInt(row.sample_id) || this.nextSampleId++
         const volume = parseFloat(row.Volume)
         
@@ -290,7 +345,8 @@ export const store = reactive({
         
         // Import filaments
         this.filaments.push(...data.filaments)
-        
+        const renamed = dedupeFilamentIds(this.filaments)
+
         // Import flush data
         if (data.flushData && Array.isArray(data.flushData)) {
           this.flushData.push(...data.flushData)
@@ -308,7 +364,9 @@ export const store = reactive({
         saveToStorage()
         
         // Show success message
-        alert(`Import successful!\n${this.filaments.length} filaments loaded\n${this.flushData.length} flush entries loaded`)
+        alert(`Import successful!\n${this.filaments.length} filaments loaded\n${this.flushData.length} flush entries loaded` +
+          (renamed.length ? `\n\n${renamed.length} duplicate ids were renamed:\n` +
+            renamed.map(r => `${r.from} → ${r.to}`).join('\n') : ''))
       } else {
         alert('Import failed: Invalid JSON format - missing filaments array')
       }
@@ -332,11 +390,15 @@ export const store = reactive({
     return null
   },
   
+  // Returns the id of the live filament with this name, creating it if needed.
   addFilamentIfNotExists(brand, type, color, hexColor = '#000000') {
-    const id = `${brand}-${type}-${color}`
-    if (!this.getFilamentById(id)) {
-      this.filaments.push({ id, brand, type, color, hexColor })
-    }
+    brand = clean(brand); type = clean(type); color = clean(color)
+    if (!brand || !type || !color) return null
+    const existing = this.findActiveFilament(brand, type, color)
+    if (existing) return existing.id
+    const id = uniqueFilamentId(this.filaments, brand, type, color)
+    this.filaments.push({ id, brand, type, color, hexColor, purchases: [] })
+    return id
   }
 })
 
@@ -359,6 +421,8 @@ async function loadData() {
         purchases: filament.purchases || []
       }))
       store.filaments.push(...migratedFilaments)
+      const renamed = dedupeFilamentIds(store.filaments)
+      if (renamed.length) console.warn('Renamed duplicate filament ids (saved on next change):', renamed)
     }
     
     if (flushData.value) {

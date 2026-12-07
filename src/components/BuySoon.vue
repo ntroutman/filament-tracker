@@ -33,7 +33,7 @@ import { OPEN_STATES, buySoonList, isOut } from '../composables/useStock.js'
 
 const emit = defineEmits(['select'])
 
-const items = computed(() => buySoonList(store.filaments))
+const items = computed(() => buySoonList(store.activeFilaments))
 
 function openTitle(f) {
   const state = OPEN_STATES.find(s => s.value === f.stock.open)

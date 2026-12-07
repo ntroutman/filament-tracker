@@ -2,7 +2,7 @@
   <v-autocomplete
     :model-value="modelValue"
     @update:model-value="$emit('update:modelValue', $event)"
-    :items="store.filaments"
+    :items="store.activeFilaments"
     :item-title="getFilamentSearchText"
     item-value="id"
     :label="label"

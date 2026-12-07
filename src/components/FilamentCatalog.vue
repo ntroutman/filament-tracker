@@ -60,6 +60,31 @@
         :items-per-page="25"
         class="elevation-1"
     >
+      <template v-slot:top>
+        <div class="d-flex align-center flex-wrap ga-2 pa-2">
+          <v-menu :close-on-content-click="false">
+            <template v-slot:activator="{ props }">
+              <v-btn v-bind="props" size="small" variant="text" prepend-icon="mdi-filter-variant"
+                     append-icon="mdi-menu-down">Quick filters</v-btn>
+            </template>
+            <v-list density="compact">
+              <v-list-item v-for="f in QUICK_FILTERS" :key="f.key" :title="f.label"
+                           @click="toggleQuickFilter(f.key)">
+                <template v-slot:prepend>
+                  <v-icon :icon="activeQuickFilters.includes(f.key) ? 'mdi-checkbox-marked' : 'mdi-checkbox-blank-outline'" />
+                </template>
+              </v-list-item>
+            </v-list>
+          </v-menu>
+          <v-chip v-for="f in activeQuickFilterDefs" :key="f.key" size="small" closable
+                  @click:close="toggleQuickFilter(f.key)">{{ f.label }}</v-chip>
+          <v-spacer />
+          <span v-if="filteredFilaments.length !== sourceFilaments.length" class="text-caption text-medium-emphasis">
+            {{ filteredFilaments.length }} of {{ sourceFilaments.length }}
+          </span>
+        </div>
+      </template>
+
       <template v-slot:item.color="{ item }">
         <div style="display: flex; align-items: center; gap: 8px;">
           <div
@@ -123,8 +148,12 @@
       </template>
 
       <template v-slot:item.actions="{ item }">
+        <button-with-tool-tip v-if="item.deletedAt" @click="store.restoreFilament(item.id)" tip="Restore" icon="mdi-restore"
+                              size="xsmall" variant="plain" color="primary" />
+        <template v-else>
         <button-with-tool-tip @click="openDetailsDialog(item)" tip="Details" icon="mdi-eye" size="xsmall" variant="plain" class="mr-2" />
         <button-with-tool-tip @click="openPurchaseDialog(item)" tip="Add Purchase" icon="mdi-plus" size="xsmall" variant="plain" color="primary" />
+        </template>
       </template>
     </v-data-table>
 
@@ -143,41 +172,79 @@
         </v-card-title>
         
         <v-card-text>
-          <!-- Filament Info Section -->
-          <v-row v-if="isEditMode">
-            <v-col cols="12" md="6">
-              <v-text-field v-model="detailsData.brand" label="Brand" required></v-text-field>
+          <v-row>
+            <!-- Filament Info Section -->
+            <v-col cols="12" sm="7">
+              <v-row v-if="isEditMode" dense>
+                <v-col cols="12" sm="6">
+                  <v-text-field v-model="detailsData.brand" label="Brand" density="compact" required></v-text-field>
+                </v-col>
+                <v-col cols="12" sm="6">
+                  <v-text-field v-model="detailsData.type" label="Type" density="compact" required></v-text-field>
+                </v-col>
+                <v-col cols="12" sm="6">
+                  <v-text-field v-model="detailsData.color" label="Color" density="compact" required></v-text-field>
+                </v-col>
+                <v-col cols="12" sm="6">
+                  <v-text-field v-model="detailsData.hexColor" label="Hex Color" type="color" density="compact" required></v-text-field>
+                </v-col>
+              </v-row>
+
+              <div v-else class="d-flex align-center ga-4">
+                <div :style="{ backgroundColor: detailsData.hexColor, width: '48px', height: '48px', borderRadius: '6px', border: '1px solid #ccc', flexShrink: 0 }"></div>
+                <div>
+                  <div class="text-h6">{{ detailsData.brand }} {{ detailsData.type }}</div>
+                  <div class="text-subtitle-1 text-medium-emphasis">{{ detailsData.color }}</div>
+                </div>
+              </div>
             </v-col>
-            <v-col cols="12" md="6">
-              <v-text-field v-model="detailsData.type" label="Type" required></v-text-field>
-            </v-col>
-            <v-col cols="12" md="6">
-              <v-text-field v-model="detailsData.color" label="Color" required></v-text-field>
-            </v-col>
-            <v-col cols="12" md="6">
-              <v-text-field v-model="detailsData.hexColor" label="Hex Color" type="color" required></v-text-field>
+
+            <!-- Stock Section: edits save immediately, independent of edit mode -->
+            <v-col cols="12" sm="5">
+              <v-sheet border rounded class="pa-3">
+                <div class="d-flex align-center justify-space-between mb-2">
+                  <span class="text-overline">Stock</span>
+                  <span v-if="!detailsStock" class="text-caption text-medium-emphasis">Not tracked</span>
+                </div>
+
+                <div class="d-flex align-center justify-space-between">
+                  <span class="text-body-2">Sealed rolls</span>
+                  <div class="d-flex align-center">
+                    <v-btn icon="mdi-minus" size="x-small" variant="text" :disabled="!detailsStock?.sealed"
+                           @click="setDetailsSealed(detailsStock.sealed - 1)" />
+                    <span class="mx-2 text-body-1">{{ detailsStock?.sealed ?? 0 }}</span>
+                    <v-btn icon="mdi-plus" size="x-small" variant="text"
+                           @click="setDetailsSealed((detailsStock?.sealed ?? 0) + 1)" />
+                  </div>
+                </div>
+
+                <div class="d-flex align-center ga-1 mt-2">
+                  <v-select
+                    label="Open roll"
+                    :items="DETAILS_OPEN_ITEMS"
+                    :model-value="detailsStock?.open ?? NO_OPEN_ROLL"
+                    @update:model-value="setDetailsOpen"
+                    density="compact"
+                    variant="outlined"
+                    hide-details
+                  ></v-select>
+                  <button-with-tool-tip v-if="detailsStock?.sealed > 0" @click="store.openNextRoll(detailsData.id)"
+                                        tip="Open next roll" icon="mdi-package-variant" size="small" variant="plain" />
+                </div>
+
+                <v-switch
+                  label="Don't restock"
+                  color="primary"
+                  density="compact"
+                  hide-details
+                  class="mt-1"
+                  :model-value="detailsData.noRestock"
+                  @update:model-value="setDetailsNoRestock"
+                ></v-switch>
+              </v-sheet>
             </v-col>
           </v-row>
-          
-          <div v-else class="mb-4">
-            <div class="d-flex align-center gap-3 mb-2">
-              <div :style="{ backgroundColor: detailsData.hexColor, width: '30px', height: '30px', borderRadius: '4px', border: '1px solid #ccc' }"></div>
-              <div>
-                <div class="text-h6">{{ detailsData.brand }} {{ detailsData.type }}</div>
-                <div class="text-subtitle-1">{{ detailsData.color }}</div>
-              </div>
-            </div>
-          </div>
 
-          <v-switch
-            label="Don't restock"
-            color="primary"
-            density="compact"
-            hide-details
-            :model-value="detailsData.noRestock"
-            @update:model-value="setDetailsNoRestock"
-          ></v-switch>
-          
           <!-- Purchases Section -->
           <v-divider class="my-4"></v-divider>
           <div class="d-flex justify-space-between align-center mb-3">
@@ -244,9 +311,10 @@
     
     <ConfirmDeleteDialog v-model="showDeleteDialog" title="Confirm Delete" @confirm="deleteFilament">
       <p>Delete "{{ deleteData.filament?.brand }} {{ deleteData.filament?.type }} - {{ deleteData.filament?.color }}"?</p>
-      <p v-if="deleteData.flushCount > 0" class="text-warning">
-        This will also delete {{ deleteData.flushCount }} flush data entries.
+      <p v-if="deleteData.flushCount > 0">
+        Its {{ deleteData.flushCount }} flush data entries will be hidden too.
       </p>
+      <p class="text-medium-emphasis">You can restore it from Quick filters → Deleted.</p>
     </ConfirmDeleteDialog>
     
     <!-- Add Purchase Dialog -->
@@ -388,8 +456,53 @@ const headers = [
   {title: 'Actions', key: 'actions', sortable: false}
 ]
 
+const hasStock = (f) => !!f.stock && (f.stock.sealed > 0 || (f.stock.open !== null && f.stock.open !== 'empty'))
+
+// Filters in the same group are mutually exclusive; turning one on turns the others off.
+const QUICK_FILTERS = [
+  { key: 'noCard', label: 'No card printed', test: (f) => !f.cardPrinted },
+  { key: 'noPurchases', label: 'No purchases', test: (f) => !f.purchases?.length },
+  { key: 'inStock', label: 'In stock', group: 'stock', test: hasStock },
+  { key: 'outOfStock', label: 'Out of stock', group: 'stock', test: (f) => !hasStock(f) },
+  { key: 'noRestock', label: "Don't restock", test: (f) => !!f.noRestock },
+  { key: 'noFlush', label: 'No flush data', test: (f, ctx) => !ctx.flushedIds.has(f.id) },
+  // Swaps the table to deleted filaments instead of narrowing the live ones.
+  { key: 'deleted', label: 'Deleted', test: () => true }
+]
+
+const activeQuickFilters = ref([])
+
+const activeQuickFilterDefs = computed(() =>
+  QUICK_FILTERS.filter(f => activeQuickFilters.value.includes(f.key))
+)
+
+function toggleQuickFilter(key) {
+  if (activeQuickFilters.value.includes(key)) {
+    activeQuickFilters.value = activeQuickFilters.value.filter(k => k !== key)
+    return
+  }
+  const group = QUICK_FILTERS.find(f => f.key === key).group
+  const keep = activeQuickFilters.value.filter(k => !group || QUICK_FILTERS.find(f => f.key === k).group !== group)
+  activeQuickFilters.value = [...keep, key]
+}
+
+const flushedIds = computed(() => {
+  const ids = new Set()
+  for (const f of store.flushData) {
+    ids.add(f.fromId)
+    ids.add(f.toId)
+  }
+  return ids
+})
+
+const showDeleted = computed(() => activeQuickFilters.value.includes('deleted'))
+
+const sourceFilaments = computed(() =>
+  showDeleted.value ? store.filaments.filter(f => f.deletedAt) : store.activeFilaments
+)
+
 const filteredFilaments = computed(() => {
-  let filtered = store.filaments
+  let filtered = sourceFilaments.value
 
   if (brand.value) {
     filtered = filtered.filter(entry => entry.brand.toLowerCase().includes(brand.value.toLowerCase()))
@@ -403,6 +516,11 @@ const filteredFilaments = computed(() => {
     filtered = filtered.filter(entry => entry.color.toLowerCase().includes(color.value.toLowerCase()))
   }
 
+  if (activeQuickFilterDefs.value.length) {
+    const ctx = { flushedIds: flushedIds.value }
+    filtered = filtered.filter(entry => activeQuickFilterDefs.value.every(f => f.test(entry, ctx)))
+  }
+
   // Add computed totalRolls property for sorting
   return filtered.map(filament => ({
     ...filament,
@@ -413,15 +531,15 @@ const filteredFilaments = computed(() => {
 })
 
 const uniqueBrands = computed(() => 
-  [...new Set(store.filaments.map(f => f.brand))].sort()
+  [...new Set(store.activeFilaments.map(f => f.brand))].sort()
 )
 
 const uniqueTypes = computed(() => 
-  [...new Set(store.filaments.map(f => f.type))].sort()
+  [...new Set(store.activeFilaments.map(f => f.type))].sort()
 )
 
 const uniqueColors = computed(() => 
-  [...new Set(store.filaments.map(f => f.color))].sort()
+  [...new Set(store.activeFilaments.map(f => f.color))].sort()
 )
 
 function addFilament() {
@@ -466,6 +584,21 @@ function setOpen(item, value) {
   store.setStock(item.id, item.stock ? item.stock.sealed : 0, value)
 }
 
+// v-select treats a null item value as "nothing selected", so "no open roll" needs a stand-in.
+const NO_OPEN_ROLL = 'none'
+const DETAILS_OPEN_ITEMS = [...OPEN_STATES, { value: NO_OPEN_ROLL, title: 'None' }]
+
+// Read from the store, not detailsData, so table-row stock edits and the dialog stay in sync.
+const detailsStock = computed(() => store.getFilamentById(detailsData.value.id)?.stock)
+
+function setDetailsSealed(sealed) {
+  store.setStock(detailsData.value.id, sealed, detailsStock.value?.open ?? null)
+}
+
+function setDetailsOpen(value) {
+  store.setStock(detailsData.value.id, detailsStock.value?.sealed ?? 0, value === NO_OPEN_ROLL ? null : value)
+}
+
 function setDetailsNoRestock(value) {
   detailsData.value.noRestock = Boolean(value)
   store.setNoRestock(detailsData.value.id, value)
@@ -498,7 +631,7 @@ function saveEdit() {
 }
 
 function confirmDelete(filament) {
-  const flushCount = store.flushData.filter(f => f.fromId === filament.id || f.toId === filament.id).length
+  const flushCount = store.activeFlushData.filter(f => f.fromId === filament.id || f.toId === filament.id).length
   deleteData.value = {
     filament,
     flushCount
