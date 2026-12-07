@@ -45,3 +45,6 @@ Thumbs.db
 
 # Tailscale sidecar node state (keys); never commit
 tailscale/state/
+
+# Live LevelDB; backed up as JSON on the orphan `data` branch instead
+data/
