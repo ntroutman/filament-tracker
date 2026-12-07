@@ -1,0 +1,2218 @@
+{
+    "filaments": [
+        {
+            "brand": "Bambu",
+            "cardPrinted": true,
+            "color": "Beige",
+            "hexColor": "#fff2cc",
+            "id": 1,
+            "purchases": [
+                {
+                    "date": "2024-08-22",
+                    "id": "1761286194976",
+                    "price": 14.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "almost-empty",
+                "sealed": 0
+            },
+            "type": "PLA Basic"
+        },
+        {
+            "brand": "Bambu",
+            "cardPrinted": true,
+            "color": "Black",
+            "hexColor": "#000000",
+            "id": 2,
+            "noRestock": true,
+            "purchases": [
+                {
+                    "date": "2024-04-24",
+                    "id": "1761285293631",
+                    "price": 21.59,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": null,
+                "sealed": 0
+            },
+            "type": "PLA Basic"
+        },
+        {
+            "brand": "Bambu",
+            "cardPrinted": true,
+            "color": "Gold",
+            "hexColor": "#f1c232",
+            "id": 3,
+            "purchases": [
+                {
+                    "date": "2024-08-22",
+                    "id": "1761286179437",
+                    "price": 14.99,
+                    "rolls": 1
+                },
+                {
+                    "date": "2025-01-07",
+                    "id": "1761286302254",
+                    "price": 29.98,
+                    "rolls": 2
+                }
+            ],
+            "stock": {
+                "open": "half",
+                "sealed": 1
+            },
+            "type": "PLA Basic"
+        },
+        {
+            "brand": "Bambu",
+            "cardPrinted": true,
+            "color": "Jade White",
+            "hexColor": "#ffffff",
+            "id": 4,
+            "noRestock": true,
+            "purchases": [
+                {
+                    "date": "2024-04-24",
+                    "id": "1761285306738",
+                    "price": 21.59,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "empty",
+                "sealed": 0
+            },
+            "type": "PLA Basic"
+        },
+        {
+            "brand": "Bambu",
+            "cardPrinted": true,
+            "color": "Orange",
+            "hexColor": "#ff6d01",
+            "id": 5,
+            "purchases": [
+                {
+                    "date": "2024-08-22",
+                    "id": "1761286207130",
+                    "price": 14.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "half",
+                "sealed": 0
+            },
+            "type": "PLA Basic"
+        },
+        {
+            "brand": "Bambu",
+            "cardPrinted": true,
+            "color": "Red",
+            "hexColor": "#ea4335",
+            "id": 6,
+            "purchases": [
+                {
+                    "date": "2024-04-24",
+                    "id": "1761285274455",
+                    "price": 21.59,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "half",
+                "sealed": 0
+            },
+            "type": "PLA Basic"
+        },
+        {
+            "brand": "Bambu",
+            "cardPrinted": true,
+            "color": "Dark Brown",
+            "hexColor": "#a2642d",
+            "id": 7,
+            "purchases": [
+                {
+                    "date": "2024-08-22",
+                    "id": "1761285395264",
+                    "price": 14.99,
+                    "rolls": 1
+                },
+                {
+                    "date": "2025-01-07",
+                    "id": "1761286317738",
+                    "price": 14.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "almost-empty",
+                "sealed": 0
+            },
+            "type": "PLA Matte"
+        },
+        {
+            "brand": "Bambu",
+            "cardPrinted": true,
+            "color": "Dark Green",
+            "hexColor": "#38761d",
+            "id": 8,
+            "purchases": [
+                {
+                    "date": "2024-04-24",
+                    "id": "1761285253281",
+                    "price": 18.59,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "half",
+                "sealed": 0
+            },
+            "type": "PLA Matte"
+        },
+        {
+            "brand": "Bambu",
+            "cardPrinted": true,
+            "color": "Sakura Pink",
+            "hexColor": "#ead1dc",
+            "id": 9,
+            "purchases": [
+                {
+                    "date": "2024-08-22",
+                    "id": "1761286161094",
+                    "price": 14.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "almost-empty",
+                "sealed": 0
+            },
+            "type": "PLA Matte"
+        },
+        {
+            "brand": "Elegoo",
+            "cardPrinted": true,
+            "color": "Dark Blue",
+            "hexColor": "#0000ff",
+            "id": 10,
+            "purchases": [
+                {
+                    "date": "2024-08-08",
+                    "id": "1761283416710",
+                    "price": 18.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "half",
+                "sealed": 0
+            },
+            "type": "PLA Plus"
+        },
+        {
+            "brand": "Elegoo",
+            "cardPrinted": true,
+            "color": "Yellow",
+            "hexColor": "#ffff00",
+            "id": 11,
+            "purchases": [
+                {
+                    "date": "2025-04-20",
+                    "id": "1761173455928",
+                    "price": 16.99,
+                    "rolls": 1
+                },
+                {
+                    "date": "2025-02-11",
+                    "id": "1761277842757",
+                    "price": 19.99,
+                    "rolls": 1
+                },
+                {
+                    "date": "2024-08-08",
+                    "id": "1761283385059",
+                    "price": 18.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PLA Plus"
+        },
+        {
+            "brand": "eSun",
+            "cardPrinted": true,
+            "color": "Orange",
+            "hexColor": "#ff6d01",
+            "id": 12,
+            "noRestock": true,
+            "purchases": [
+                {
+                    "date": "2024-04-16",
+                    "id": "1761283450360",
+                    "price": 16.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "almost-empty",
+                "sealed": 0
+            },
+            "type": "PLA Plus"
+        },
+        {
+            "brand": "Overture",
+            "cardPrinted": true,
+            "color": "Light Brown",
+            "hexColor": "#efcc88",
+            "id": 13,
+            "purchases": [
+                {
+                    "date": "2024-11-10",
+                    "id": "1761282665425",
+                    "price": 16.99,
+                    "rolls": 1
+                },
+                {
+                    "date": "2026-03-05",
+                    "id": "1773033715554",
+                    "price": 15.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "almost-empty",
+                "sealed": 0
+            },
+            "type": "PLA Matte"
+        },
+        {
+            "brand": "Elegoo",
+            "cardPrinted": true,
+            "color": "White",
+            "hexColor": "#ffffff",
+            "id": 14,
+            "purchases": [
+                {
+                    "date": "2025-08-31",
+                    "id": "1761187492455",
+                    "price": 14.99,
+                    "rolls": 1
+                },
+                {
+                    "date": "2024-09-27",
+                    "id": "1761278169741",
+                    "price": 12.74,
+                    "rolls": 1
+                },
+                {
+                    "date": "2026-03-15",
+                    "id": "1773700493856",
+                    "price": 22.03,
+                    "rolls": 2
+                }
+            ],
+            "stock": {
+                "open": "half",
+                "sealed": 1
+            },
+            "type": "PLA Matte"
+        },
+        {
+            "brand": "Elegoo",
+            "cardPrinted": true,
+            "color": "Black",
+            "hexColor": "#000000",
+            "id": 15,
+            "purchases": [
+                {
+                    "date": "2025-10-07",
+                    "id": "1761172874814",
+                    "price": 42.46,
+                    "rolls": 4
+                },
+                {
+                    "date": "2025-01-04",
+                    "id": "1761277941972",
+                    "price": 51.96,
+                    "rolls": 4
+                },
+                {
+                    "date": "2025-01-04",
+                    "id": "1761277951923",
+                    "price": 51.96,
+                    "rolls": 4
+                },
+                {
+                    "date": "2024-09-27",
+                    "id": "1761278155729",
+                    "price": 12.74,
+                    "rolls": 1
+                },
+                {
+                    "date": "2025-11-05",
+                    "id": "1764556721214",
+                    "price": 14.44,
+                    "rolls": 1
+                },
+                {
+                    "date": "2026-03-15",
+                    "id": "1773700478122",
+                    "price": 22.03,
+                    "rolls": 2
+                },
+                {
+                    "date": "2026-08-31",
+                    "id": "1788209490422",
+                    "price": 36.76,
+                    "rolls": 4
+                }
+            ],
+            "stock": {
+                "open": "half",
+                "sealed": 2
+            },
+            "type": "PLA Matte"
+        },
+        {
+            "brand": "eSun",
+            "cardPrinted": true,
+            "color": "Light Blue",
+            "hexColor": "#00bfff",
+            "id": 16,
+            "purchases": [
+                {
+                    "date": "2024-04-16",
+                    "id": "1761283526111",
+                    "price": 16.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "almost-empty",
+                "sealed": 0
+            },
+            "type": "PLA Plus"
+        },
+        {
+            "brand": "eSun",
+            "cardPrinted": true,
+            "color": "Gray",
+            "hexColor": "#999999",
+            "id": 17,
+            "noRestock": true,
+            "purchases": [
+                {
+                    "date": "2018-11-25",
+                    "id": "1760969394176",
+                    "price": 19.99,
+                    "rolls": 1
+                },
+                {
+                    "date": "2024-04-16",
+                    "id": "1761283498184",
+                    "price": 16.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": null,
+                "sealed": 0
+            },
+            "type": "PLA Plus"
+        },
+        {
+            "brand": "eSun",
+            "cardPrinted": true,
+            "color": "Fire Engine Red",
+            "hexColor": "#990000",
+            "id": 18,
+            "purchases": [
+                {
+                    "date": "2024-10-10",
+                    "id": "1761282639252",
+                    "price": 11.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "half",
+                "sealed": 0
+            },
+            "type": "PLA High-Speed"
+        },
+        {
+            "brand": "Elegoo",
+            "cardPrinted": true,
+            "color": "Triple Blue/Purple/Black",
+            "hexColor": "#351c75",
+            "id": 19,
+            "purchases": [
+                {
+                    "date": "2024-09-27",
+                    "id": "1761278075073",
+                    "price": 21.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "half",
+                "sealed": 0
+            },
+            "type": "PLA Silk"
+        },
+        {
+            "brand": "eSun",
+            "cardPrinted": true,
+            "color": "Silver",
+            "hexColor": "#efefef",
+            "id": 20,
+            "purchases": [
+                {
+                    "date": "2025-01-04",
+                    "id": "1761277899039",
+                    "price": 11.99,
+                    "rolls": 1
+                },
+                {
+                    "date": "2024-11-10",
+                    "id": "1761280735216",
+                    "price": 11.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PLA High-Speed"
+        },
+        {
+            "brand": "Bambu",
+            "cardPrinted": true,
+            "color": "Bronze",
+            "hexColor": "#a99645",
+            "id": 21,
+            "purchases": [
+                {
+                    "date": "2024-12-05",
+                    "id": "1761286224738",
+                    "price": 19.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PLA Basic"
+        },
+        {
+            "brand": "Elegoo",
+            "cardPrinted": true,
+            "color": "Light Gray",
+            "hexColor": "#cccccc",
+            "id": 22,
+            "noRestock": true,
+            "purchases": [],
+            "stock": {
+                "open": null,
+                "sealed": 0
+            },
+            "type": "PLA Basic"
+        },
+        {
+            "brand": "Elegoo",
+            "cardPrinted": true,
+            "color": "Orange",
+            "hexColor": "#ff9900",
+            "id": 24,
+            "purchases": [
+                {
+                    "date": "2025-02-11",
+                    "id": "1761277752057",
+                    "price": 18.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": null,
+                "sealed": 0
+            },
+            "type": "PLA Basic"
+        },
+        {
+            "brand": "Elegoo",
+            "cardPrinted": true,
+            "color": "Purple",
+            "hexColor": "#8e7cc3",
+            "id": 25,
+            "purchases": [
+                {
+                    "date": "2025-07-11",
+                    "id": "1761284039092",
+                    "price": 15.29,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "half",
+                "sealed": 0
+            },
+            "type": "PLA Basic"
+        },
+        {
+            "brand": "CC3D",
+            "cardPrinted": true,
+            "color": "Dual Gold/Purple",
+            "hexColor": "#ead96c",
+            "id": 26,
+            "purchases": [
+                {
+                    "date": "2025-03-09",
+                    "id": "1761277544431",
+                    "price": 16.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PLA Silk"
+        },
+        {
+            "brand": "CC3D",
+            "cardPrinted": true,
+            "color": "Dual Black/Red",
+            "hexColor": "#902323",
+            "id": 27,
+            "purchases": [
+                {
+                    "date": "2025-03-09",
+                    "id": "1761277562139",
+                    "price": 16.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PLA Silk"
+        },
+        {
+            "brand": "Amazon Basics",
+            "cardPrinted": true,
+            "color": "Orange",
+            "hexColor": "#ffae00",
+            "id": "Amazon Basics-PETG-Orange",
+            "purchases": [
+                {
+                    "date": "2018-11-25",
+                    "id": "1760971004732",
+                    "price": 16.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "half",
+                "sealed": 0
+            },
+            "type": "PETG"
+        },
+        {
+            "brand": "Anycubic",
+            "cardPrinted": true,
+            "color": "Magenta",
+            "hexColor": "#ff40ff",
+            "id": "Anycubic-PLA Basic-Magenta",
+            "purchases": [
+                {
+                    "date": "2025-10-19",
+                    "id": "1761171843871",
+                    "price": 16.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "half",
+                "sealed": 0
+            },
+            "type": "PLA Basic"
+        },
+        {
+            "brand": "Anycubic",
+            "cardPrinted": true,
+            "color": "White",
+            "hexColor": "#ffffff",
+            "id": "Anycubic-PLA Basic-White",
+            "purchases": [
+                {
+                    "date": "2025-08-25",
+                    "id": "1761172794477",
+                    "price": 23.73,
+                    "rolls": 2
+                },
+                {
+                    "date": "2025-08-27",
+                    "id": "1761172810188",
+                    "price": 23.73,
+                    "rolls": 2
+                },
+                {
+                    "date": "2025-03-18",
+                    "id": "1761277486046",
+                    "price": 12.81,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PLA Basic"
+        },
+        {
+            "brand": "Elegoo",
+            "cardPrinted": true,
+            "color": "Slate Gray",
+            "hexColor": "#d6d6d6",
+            "id": "Elegoo-PLA Matte-Slate Gray",
+            "purchases": [
+                {
+                    "date": "2025-08-31",
+                    "id": "1761172940590",
+                    "price": 14.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PLA Matte"
+        },
+        {
+            "brand": "Elegoo",
+            "cardPrinted": true,
+            "color": "Ice Blue",
+            "hexColor": "#caf0fe",
+            "id": "Elegoo-PLA Matte-Ice Blue",
+            "purchases": [
+                {
+                    "date": "2025-07-11",
+                    "id": "1761173052436",
+                    "price": 16.14,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PLA Matte"
+        },
+        {
+            "brand": "Elegoo",
+            "cardPrinted": true,
+            "color": "Brown",
+            "hexColor": "#623a00",
+            "id": "Elegoo-PLA Plus-Brown",
+            "purchases": [
+                {
+                    "date": "2025-07-11",
+                    "id": "1761173128668",
+                    "price": 16.14,
+                    "rolls": 1
+                },
+                {
+                    "date": "2026-03-05",
+                    "id": "1773033742470",
+                    "price": 18.99,
+                    "rolls": 1
+                },
+                {
+                    "date": "2026-06-02",
+                    "id": "1787500800103",
+                    "price": 16.14,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 1
+            },
+            "type": "PLA Plus"
+        },
+        {
+            "brand": "Sunlu",
+            "cardPrinted": true,
+            "color": "Brown",
+            "hexColor": "#5a1c00",
+            "id": "Sunlu-PLA Basic-Brown",
+            "purchases": [
+                {
+                    "date": "2025-07-11",
+                    "id": "1761173207970",
+                    "price": 15.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PLA Basic"
+        },
+        {
+            "brand": "Anycubic",
+            "color": "Gray",
+            "hexColor": "#929292",
+            "id": "Anycubic-PLA Basic-Grey",
+            "noRestock": true,
+            "purchases": [
+                {
+                    "date": "2025-06-01",
+                    "id": "1761173339742",
+                    "price": 23.99,
+                    "rolls": 2
+                }
+            ],
+            "type": "PLA Basic"
+        },
+        {
+            "brand": "Anycubic",
+            "cardPrinted": true,
+            "color": "Texture Gray",
+            "hexColor": "#7a7a7a",
+            "id": "Anycubic-PLA Basic-Texture Gray",
+            "purchases": [
+                {
+                    "date": "2025-05-09",
+                    "id": "1761173408780",
+                    "price": 13.99,
+                    "rolls": 1
+                },
+                {
+                    "date": "2025-04-08",
+                    "id": "1761173518001",
+                    "price": 12.74,
+                    "rolls": 1
+                },
+                {
+                    "date": "2025-04-08",
+                    "id": "1761173528847",
+                    "price": 13.99,
+                    "rolls": 1
+                },
+                {
+                    "date": "2025-01-06",
+                    "id": "1761277688375",
+                    "price": 13.99,
+                    "rolls": 4
+                },
+                {
+                    "date": "2025-01-22",
+                    "id": "1761277717556",
+                    "price": 13.98,
+                    "rolls": 1
+                },
+                {
+                    "date": "2024-11-27",
+                    "id": "1761283335509",
+                    "price": 11.99,
+                    "rolls": 1
+                },
+                {
+                    "date": "2025-11-04",
+                    "id": "1764556800474",
+                    "price": 23.99,
+                    "rolls": 2
+                },
+                {
+                    "date": "2026-01-17",
+                    "id": "1773033987462",
+                    "price": 23.99,
+                    "rolls": 2
+                },
+                {
+                    "date": "2026-11-07",
+                    "id": "1795765306261",
+                    "price": 22.99,
+                    "rolls": 2
+                }
+            ],
+            "stock": {
+                "open": "half",
+                "sealed": 1
+            },
+            "type": "PLA Basic"
+        },
+        {
+            "brand": "Anycubic",
+            "cardPrinted": true,
+            "color": "Black",
+            "hexColor": "#000000",
+            "id": "Anycubic-PLA Basic-Black",
+            "purchases": [
+                {
+                    "date": "2025-03-18",
+                    "id": "1761277510783",
+                    "price": 12.81,
+                    "rolls": 1
+                },
+                {
+                    "date": "2026-11-28",
+                    "id": "1796540518434",
+                    "price": 9.68,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": null,
+                "sealed": 0
+            },
+            "type": "PLA Basic"
+        },
+        {
+            "brand": "CC3D",
+            "cardPrinted": true,
+            "color": "Triple Black/Red/Gold",
+            "hexColor": "#ffb43f",
+            "id": "CC3D-PLA Silk-Triple Black/Red/Gold",
+            "purchases": [
+                {
+                    "date": "2025-03-09",
+                    "id": "1761277610416",
+                    "price": 16.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PLA Silk"
+        },
+        {
+            "brand": "Elegoo",
+            "cardPrinted": true,
+            "color": "Sky Blue",
+            "hexColor": "#00c7fc",
+            "id": "Elegoo-PLA Basic-Sky Blue",
+            "purchases": [
+                {
+                    "date": "2025-02-11",
+                    "id": "1761277794284",
+                    "price": 18.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "half",
+                "sealed": 0
+            },
+            "type": "PLA Basic"
+        },
+        {
+            "brand": "Anycubic",
+            "cardPrinted": true,
+            "color": "Bright White",
+            "hexColor": "#ffffff",
+            "id": "Anycubic-PLA Basic-Bright White",
+            "purchases": [
+                {
+                    "date": "2025-02-11",
+                    "id": "1761277828792",
+                    "price": 15.99,
+                    "rolls": 1
+                },
+                {
+                    "date": "2026-11-28",
+                    "id": "1796540492551",
+                    "price": 13.67,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": null,
+                "sealed": 0
+            },
+            "type": "PLA Basic"
+        },
+        {
+            "brand": "Anycubic",
+            "cardPrinted": true,
+            "color": "Light Gold",
+            "hexColor": "#ffd877",
+            "id": "Anycubic-PLA Silk-Light Gold",
+            "purchases": [
+                {
+                    "date": "2025-01-04",
+                    "id": "1761277984863",
+                    "price": 19.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PLA Silk"
+        },
+        {
+            "brand": "Elegoo",
+            "cardPrinted": true,
+            "color": "Black",
+            "hexColor": "#000000",
+            "id": "Elegoo-PETG Rapid-Black",
+            "purchases": [
+                {
+                    "date": "2024-09-27",
+                    "id": "1761278121791",
+                    "price": 21.24,
+                    "rolls": 2
+                }
+            ],
+            "stock": {
+                "open": "half",
+                "sealed": 0
+            },
+            "type": "PETG Rapid"
+        },
+        {
+            "brand": "Elegoo",
+            "cardPrinted": true,
+            "color": "White",
+            "hexColor": "#ffffff",
+            "id": "Elegoo-PETG Rapid-White",
+            "purchases": [
+                {
+                    "date": "2024-09-27",
+                    "id": "1761278207396",
+                    "price": 11.9,
+                    "rolls": 1
+                },
+                {
+                    "date": "2026-11-02",
+                    "id": "1793686936670",
+                    "price": 15.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "half",
+                "sealed": 0
+            },
+            "type": "PETG Rapid"
+        },
+        {
+            "brand": "Elegoo",
+            "cardPrinted": true,
+            "color": "Gray",
+            "hexColor": "#c0c0c0",
+            "id": "Elegoo-PETG Rapid-Gray",
+            "purchases": [
+                {
+                    "date": "2024-09-27",
+                    "id": "1761278233194",
+                    "price": 11.9,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PETG Rapid"
+        },
+        {
+            "brand": "eSun",
+            "cardPrinted": true,
+            "color": "Olive Green",
+            "hexColor": "#6f7608",
+            "id": "eSun-PLA Plus-Olive Green",
+            "purchases": [
+                {
+                    "date": "2024-11-27",
+                    "id": "1761283229247",
+                    "price": 16.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "half",
+                "sealed": 0
+            },
+            "type": "PLA Plus"
+        },
+        {
+            "brand": "Overture",
+            "cardPrinted": true,
+            "color": "Transparent Clear",
+            "hexColor": "#ebebeb",
+            "id": "Overture-PETG-Transparent Clear",
+            "purchases": [
+                {
+                    "date": "2024-11-27",
+                    "id": "1761283295387",
+                    "price": 14.39,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PETG"
+        },
+        {
+            "brand": "Bambu",
+            "cardPrinted": true,
+            "color": "Black",
+            "hexColor": "#000000",
+            "id": "Bambu-ASA-Black",
+            "purchases": [
+                {
+                    "date": "2024-04-12",
+                    "id": "1761284959098",
+                    "price": 25.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "ASA"
+        },
+        {
+            "brand": "Bambu",
+            "cardPrinted": true,
+            "color": "Green",
+            "hexColor": "#00a880",
+            "id": "Bambu-ASA-Green",
+            "purchases": [
+                {
+                    "date": "2024-04-12",
+                    "id": "1761285446487",
+                    "price": 21.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "ASA"
+        },
+        {
+            "brand": "Bambu",
+            "cardPrinted": true,
+            "color": "Purple",
+            "hexColor": "#be38f3",
+            "id": "Bambu-PETG-Purple",
+            "purchases": [
+                {
+                    "date": "2024-04-12",
+                    "id": "1761285036624",
+                    "price": 23.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "half",
+                "sealed": 0
+            },
+            "type": "PETG"
+        },
+        {
+            "brand": "Bambu",
+            "cardPrinted": true,
+            "color": "Orange",
+            "hexColor": "#ff8647",
+            "id": "Bambu-PETG-Orange",
+            "noRestock": true,
+            "purchases": [
+                {
+                    "date": "2024-04-12",
+                    "id": "1761285071081",
+                    "price": 23.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "almost-empty",
+                "sealed": 0
+            },
+            "type": "PETG"
+        },
+        {
+            "brand": "Bambu",
+            "cardPrinted": true,
+            "color": "Desert Tan",
+            "hexColor": "#fff2d5",
+            "id": "Bambu-PLA Matte-Desert Tan",
+            "purchases": [
+                {
+                    "date": "2025-01-07",
+                    "id": "1761286402971",
+                    "price": 14.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PLA Matte"
+        },
+        {
+            "brand": "Bambu",
+            "cardPrinted": true,
+            "color": "Dark Blue",
+            "hexColor": "#0042aa",
+            "id": "Bambu-PLA Matte-Dark Blue",
+            "purchases": [
+                {
+                    "date": "2025-01-07",
+                    "id": "1761286418638",
+                    "price": 14.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "half",
+                "sealed": 0
+            },
+            "type": "PLA Matte"
+        },
+        {
+            "brand": "Bambu",
+            "cardPrinted": true,
+            "color": "Bambu Green",
+            "hexColor": "#77bb41",
+            "id": "Bambu-PLA Basic-Bambu Green",
+            "purchases": [
+                {
+                    "date": "2025-01-07",
+                    "id": "1761286362271",
+                    "price": 14.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "half",
+                "sealed": 0
+            },
+            "type": "PLA Basic"
+        },
+        {
+            "brand": "Jayo",
+            "cardPrinted": true,
+            "color": "Transparent Clear",
+            "hexColor": "#f0f0f0",
+            "id": "null--",
+            "purchases": [
+                {
+                    "date": "2025-11-17",
+                    "id": "1764556851080",
+                    "price": 9.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PETG"
+        },
+        {
+            "brand": "Jayo",
+            "cardPrinted": true,
+            "color": "Transparent Red",
+            "hexColor": "#ff0000",
+            "id": "Jayo-PETG-Transparent Red",
+            "purchases": [
+                {
+                    "date": "2025-11-17",
+                    "id": "1764556884504",
+                    "price": 9.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PETG"
+        },
+        {
+            "brand": "Jayo",
+            "cardPrinted": true,
+            "color": "Transparent Green",
+            "hexColor": "#00eb3b",
+            "id": "Jayo-PETG-Transparent Green",
+            "purchases": [
+                {
+                    "date": "2025-11-17",
+                    "id": "1764556955133",
+                    "price": 9.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PETG"
+        },
+        {
+            "brand": "Jayo",
+            "cardPrinted": true,
+            "color": "Transparent Blue",
+            "hexColor": "#0062ff",
+            "id": "Jayo-PETG-Transparent Blue",
+            "purchases": [
+                {
+                    "date": "2025-11-17",
+                    "id": "1764556981019",
+                    "price": 9.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PETG"
+        },
+        {
+            "brand": "eSun",
+            "cardPrinted": true,
+            "color": "Pine Green",
+            "hexColor": "#007027",
+            "id": "eSun-PLA Plus-Pine Green",
+            "purchases": [
+                {
+                    "date": "2025-11-17",
+                    "id": "1764557068246",
+                    "price": 16.59,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PLA Plus"
+        },
+        {
+            "brand": "ERYONE",
+            "cardPrinted": true,
+            "color": "Black Forest Green",
+            "hexColor": "#175e47",
+            "id": "ERYONE-PLA Matte-Black Forest Green",
+            "purchases": [
+                {
+                    "date": "2025-11-17",
+                    "id": "1764568114489",
+                    "price": 21.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PLA Matte"
+        },
+        {
+            "brand": "Sunlu",
+            "cardPrinted": true,
+            "color": "Transparent Yellow",
+            "hexColor": "#fcff33",
+            "id": "Sunlu-PETG-Transparent Yellow",
+            "purchases": [
+                {
+                    "date": "2025-11-30",
+                    "id": "1764568154566",
+                    "price": 9.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PETG"
+        },
+        {
+            "brand": "Sunlu",
+            "cardPrinted": true,
+            "color": "Transparent Green",
+            "hexColor": "#00ff04",
+            "id": "Sunlu-PETG-Transparent Green",
+            "purchases": [
+                {
+                    "date": "2025-11-30",
+                    "id": "1764568196735",
+                    "price": 9.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PETG"
+        },
+        {
+            "brand": "Sunlu",
+            "cardPrinted": true,
+            "color": "Transparent Purple",
+            "hexColor": "#af4dff",
+            "id": "Sunlu-PETG-Transparent Purple",
+            "purchases": [
+                {
+                    "date": "2025-11-30",
+                    "id": "1764568260950",
+                    "price": 9.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PETG"
+        },
+        {
+            "brand": "eSun",
+            "cardPrinted": true,
+            "color": "Pink",
+            "hexColor": "#ee96c5",
+            "id": "eSun-PLA Basic-Pink",
+            "purchases": [
+                {
+                    "date": "2026-03-08",
+                    "id": "1773033391838",
+                    "price": 11.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PLA Basic"
+        },
+        {
+            "brand": "PINBALL",
+            "cardPrinted": true,
+            "color": "Dual Silver/Blue",
+            "hexColor": "#aacbda",
+            "id": "PINBALL-PLA Silk-Dual Silver/Blue",
+            "purchases": [
+                {
+                    "date": "2026-03-08",
+                    "id": "1773033439747",
+                    "price": 19.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PLA Silk"
+        },
+        {
+            "brand": "Anycubic",
+            "cardPrinted": true,
+            "color": "Spring Leaf",
+            "hexColor": "#adea85",
+            "id": "Anycubic-PLA Basic-Spring Leaf",
+            "purchases": [
+                {
+                    "date": "2026-01-29",
+                    "id": "1773033811891",
+                    "price": 16.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PLA Basic"
+        },
+        {
+            "brand": "Anycubic",
+            "color": "Transparent Purple",
+            "hexColor": "#c9aada",
+            "id": "Anycubic-PETG-Transparent Purple",
+            "purchases": [
+                {
+                    "date": "2025-11-30",
+                    "id": "1773034139186",
+                    "price": 16.87,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": null,
+                "sealed": 1
+            },
+            "type": "PETG"
+        },
+        {
+            "brand": "Kingroon",
+            "cardPrinted": true,
+            "color": "Teal Green",
+            "hexColor": "#009090",
+            "id": "Kingroon-PLA High-Speed-Teal Green",
+            "purchases": [
+                {
+                    "date": "2026-03-10",
+                    "id": "1773269289102",
+                    "price": 14.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PLA High-Speed"
+        },
+        {
+            "brand": "Elegoo",
+            "cardPrinted": true,
+            "color": "Black",
+            "hexColor": "#000000",
+            "id": "Elegoo-PETG-Black",
+            "purchases": [
+                {
+                    "date": "2026-08-19",
+                    "id": "1787500852419",
+                    "price": 12.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "half",
+                "sealed": 0
+            },
+            "type": "PETG"
+        },
+        {
+            "brand": "Tinmorry",
+            "cardPrinted": true,
+            "color": "Black",
+            "hexColor": "#000000",
+            "id": "Tinmorry-PETG-GF-Black",
+            "purchases": [
+                {
+                    "date": "2026-08-17",
+                    "id": "1787500885058",
+                    "price": 18.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "half",
+                "sealed": 0
+            },
+            "type": "PETG-GF"
+        },
+        {
+            "brand": "Tinmorry",
+            "cardPrinted": true,
+            "color": "Black",
+            "hexColor": "#000000",
+            "id": "Tinmorry-PETG-CF-Black",
+            "purchases": [
+                {
+                    "date": "2026-08-17",
+                    "id": "1787500921177",
+                    "price": 18.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PETG-CF"
+        },
+        {
+            "brand": "Overture",
+            "cardPrinted": true,
+            "color": "Beige",
+            "hexColor": "#fff2d5",
+            "id": "Overture-PLA Matte-Beige",
+            "purchases": [
+                {
+                    "date": "2026-10-16",
+                    "id": "1793686832234",
+                    "price": 18.99,
+                    "rolls": 1
+                },
+                {
+                    "date": "2026-11-07",
+                    "id": "1795765416289",
+                    "price": 34.19,
+                    "rolls": 2
+                }
+            ],
+            "stock": {
+                "open": "half",
+                "sealed": 0
+            },
+            "type": "PLA Matte"
+        },
+        {
+            "brand": "Anycubic",
+            "cardPrinted": true,
+            "color": "Transparent Clear",
+            "hexColor": "#ffffff",
+            "id": "Anycubic-PLA-Transparent Clear",
+            "purchases": [
+                {
+                    "date": "2026-10-25",
+                    "id": "1793686907397",
+                    "price": 14.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PLA Basic"
+        },
+        {
+            "brand": "Elegoo",
+            "cardPrinted": true,
+            "color": "White",
+            "hexColor": "#ffffff",
+            "id": "Elegoo-PETG-GF-White",
+            "purchases": [
+                {
+                    "date": "2026-11-02",
+                    "id": "1793686959626",
+                    "price": 18.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PETG-GF"
+        },
+        {
+            "brand": "Sunlu",
+            "cardPrinted": true,
+            "color": "Transparent Orange",
+            "hexColor": "#ff9029",
+            "id": "Sunlu-PETG-Transparent Orange",
+            "purchases": [
+                {
+                    "date": "2025-11-30",
+                    "id": "1764568220717",
+                    "price": 9.99,
+                    "rolls": 1
+                }
+            ],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PETG"
+        },
+        {
+            "brand": "Polymaker",
+            "cardPrinted": true,
+            "color": "White",
+            "hexColor": "#e6e4df",
+            "id": "Polymaker-PLA Marble-White",
+            "purchases": [],
+            "stock": {
+                "open": "mostly-full",
+                "sealed": 0
+            },
+            "type": "PLA Marble"
+        },
+        {
+            "brand": "Elegoo",
+            "cardPrinted": true,
+            "color": "Wood",
+            "hexColor": "#a27b55",
+            "id": "Elegoo-PLA Wood-Wood",
+            "purchases": [],
+            "stock": {
+                "open": "half",
+                "sealed": 0
+            },
+            "type": "PLA Wood"
+        },
+        {
+            "brand": "Bambu",
+            "cardPrinted": true,
+            "color": "White",
+            "hexColor": "#ffffff",
+            "id": "Bambu-Support PLA-White",
+            "purchases": [],
+            "stock": {
+                "open": "almost-empty",
+                "sealed": 0
+            },
+            "type": "Support PLA"
+        }
+    ],
+    "flushData": [
+        {
+            "fromId": 15,
+            "retraction": "Long (18mm)",
+            "sampleId": 7,
+            "toId": 4,
+            "volume": 250
+        },
+        {
+            "fromId": 4,
+            "retraction": "Long (18mm)",
+            "sampleId": 8,
+            "toId": 15,
+            "volume": 70
+        },
+        {
+            "fromId": 15,
+            "retraction": "Long (18mm)",
+            "sampleId": 9,
+            "toId": 14,
+            "volume": 350
+        },
+        {
+            "fromId": 14,
+            "retraction": "Long (18mm)",
+            "sampleId": 10,
+            "toId": 15,
+            "volume": 60
+        },
+        {
+            "fromId": 1,
+            "retraction": "Long (18mm)",
+            "sampleId": 11,
+            "toId": 8,
+            "volume": 60
+        },
+        {
+            "fromId": 8,
+            "retraction": "Long (18mm)",
+            "sampleId": 12,
+            "toId": 1,
+            "volume": 250
+        },
+        {
+            "fromId": 13,
+            "retraction": "Long (18mm)",
+            "sampleId": 13,
+            "toId": 8,
+            "volume": 125
+        },
+        {
+            "fromId": 8,
+            "retraction": "Long (18mm)",
+            "sampleId": 14,
+            "toId": 13,
+            "volume": 175
+        },
+        {
+            "fromId": 13,
+            "retraction": "Long (18mm)",
+            "sampleId": 15,
+            "toId": 1,
+            "volume": 125
+        },
+        {
+            "fromId": 1,
+            "retraction": "Long (18mm)",
+            "sampleId": 16,
+            "toId": 13,
+            "volume": 70
+        },
+        {
+            "fromId": 13,
+            "retraction": "Long (18mm)",
+            "sampleId": 17,
+            "toId": 9,
+            "volume": 150
+        },
+        {
+            "fromId": 9,
+            "retraction": "Long (18mm)",
+            "sampleId": 18,
+            "toId": 13,
+            "volume": 75
+        },
+        {
+            "fromId": 15,
+            "retraction": "Long (18mm)",
+            "sampleId": 23,
+            "toId": 20,
+            "volume": 125
+        },
+        {
+            "fromId": 20,
+            "retraction": "Long (18mm)",
+            "sampleId": 24,
+            "toId": 15,
+            "volume": 70
+        },
+        {
+            "fromId": 15,
+            "retraction": "Long (18mm)",
+            "sampleId": 19,
+            "toId": 13,
+            "volume": 225
+        },
+        {
+            "fromId": 13,
+            "retraction": "Long (18mm)",
+            "sampleId": 20,
+            "toId": 15,
+            "volume": 70
+        },
+        {
+            "fromId": 13,
+            "retraction": "Long (18mm)",
+            "sampleId": 31,
+            "toId": 20,
+            "volume": 100
+        },
+        {
+            "fromId": 20,
+            "retraction": "Long (18mm)",
+            "sampleId": 32,
+            "toId": 13,
+            "volume": 70
+        },
+        {
+            "fromId": 9,
+            "retraction": "Long (18mm)",
+            "sampleId": 25,
+            "toId": 20,
+            "volume": 75
+        },
+        {
+            "fromId": 20,
+            "retraction": "Long (18mm)",
+            "sampleId": 26,
+            "toId": 9,
+            "volume": 85
+        },
+        {
+            "fromId": 9,
+            "retraction": "Long (18mm)",
+            "sampleId": 29,
+            "toId": 15,
+            "volume": 75
+        },
+        {
+            "fromId": 15,
+            "retraction": "Long (18mm)",
+            "sampleId": 30,
+            "toId": 9,
+            "volume": 175
+        },
+        {
+            "fromId": 14,
+            "retraction": "Long (18mm)",
+            "sampleId": 27,
+            "toId": 13,
+            "volume": 70
+        },
+        {
+            "fromId": 13,
+            "retraction": "Long (18mm)",
+            "sampleId": 28,
+            "toId": 14,
+            "volume": 150
+        },
+        {
+            "fromId": 21,
+            "retraction": "Long (18mm)",
+            "sampleId": 29,
+            "toId": 18,
+            "volume": 75
+        },
+        {
+            "fromId": 18,
+            "retraction": "Long (18mm)",
+            "sampleId": 30,
+            "toId": 21,
+            "volume": 225
+        },
+        {
+            "fromId": 3,
+            "retraction": "Long (18mm)",
+            "sampleId": 31,
+            "toId": 18,
+            "volume": 75
+        },
+        {
+            "fromId": 18,
+            "retraction": "Long (18mm)",
+            "sampleId": 32,
+            "toId": 3,
+            "volume": 300
+        },
+        {
+            "fromId": 22,
+            "retraction": "Long (18mm)",
+            "sampleId": 33,
+            "toId": 18,
+            "volume": 75
+        },
+        {
+            "fromId": 18,
+            "retraction": "Long (18mm)",
+            "sampleId": 34,
+            "toId": 22,
+            "volume": 280
+        },
+        {
+            "fromId": 20,
+            "retraction": "Long (18mm)",
+            "sampleId": 35,
+            "toId": 18,
+            "volume": 80
+        },
+        {
+            "fromId": 18,
+            "retraction": "Long (18mm)",
+            "sampleId": 36,
+            "toId": 20,
+            "volume": 275
+        },
+        {
+            "fromId": 22,
+            "retraction": "Long (18mm)",
+            "sampleId": 37,
+            "toId": 3,
+            "volume": 75
+        },
+        {
+            "fromId": 3,
+            "retraction": "Long (18mm)",
+            "sampleId": 38,
+            "toId": 22,
+            "volume": 85
+        },
+        {
+            "fromId": 3,
+            "retraction": "Long (18mm)",
+            "sampleId": 39,
+            "toId": 21,
+            "volume": 60
+        },
+        {
+            "fromId": 21,
+            "retraction": "Long (18mm)",
+            "sampleId": 40,
+            "toId": 3,
+            "volume": 75
+        },
+        {
+            "fromId": 21,
+            "retraction": "Long (18mm)",
+            "sampleId": 41,
+            "toId": 22,
+            "volume": 85
+        },
+        {
+            "fromId": 22,
+            "retraction": "Long (18mm)",
+            "sampleId": 42,
+            "toId": 21,
+            "volume": 75
+        },
+        {
+            "fromId": 15,
+            "retraction": "Long (18mm)",
+            "sampleId": 43,
+            "toId": 18,
+            "volume": 100
+        },
+        {
+            "fromId": 18,
+            "retraction": "Long (18mm)",
+            "sampleId": 44,
+            "toId": 15,
+            "volume": 75
+        },
+        {
+            "fromId": 13,
+            "retraction": "Long (18mm)",
+            "sampleId": 45,
+            "toId": 7,
+            "volume": 100
+        },
+        {
+            "fromId": 7,
+            "retraction": "Long (18mm)",
+            "sampleId": 46,
+            "toId": 13,
+            "volume": 150
+        },
+        {
+            "fromId": 15,
+            "retraction": "Long (18mm)",
+            "sampleId": 47,
+            "toId": 7,
+            "volume": 225
+        },
+        {
+            "fromId": 7,
+            "retraction": "Long (18mm)",
+            "sampleId": 48,
+            "toId": 15,
+            "volume": 125
+        },
+        {
+            "fromId": "Bambu-PLA Basic-Bambu Green",
+            "retraction": "Long (18mm)",
+            "sampleId": 49,
+            "toId": 2,
+            "volume": 75
+        },
+        {
+            "fromId": 2,
+            "retraction": "Long (18mm)",
+            "sampleId": 50,
+            "toId": "Bambu-PLA Basic-Bambu Green",
+            "volume": 200
+        },
+        {
+            "fromId": 24,
+            "retraction": "Long (18mm)",
+            "sampleId": 51,
+            "toId": "Bambu-PLA Basic-Bambu Green",
+            "volume": 75
+        },
+        {
+            "fromId": "Bambu-PLA Basic-Bambu Green",
+            "retraction": "Long (18mm)",
+            "sampleId": 52,
+            "toId": 24,
+            "volume": 100
+        },
+        {
+            "fromId": 24,
+            "retraction": "Long (18mm)",
+            "sampleId": 53,
+            "toId": 2,
+            "volume": 75
+        },
+        {
+            "fromId": 2,
+            "retraction": "Long (18mm)",
+            "sampleId": 54,
+            "toId": 24,
+            "volume": 200
+        },
+        {
+            "fromId": 16,
+            "retraction": "Long (18mm)",
+            "sampleId": 55,
+            "toId": "Bambu-PLA Basic-Bambu Green",
+            "volume": 75
+        },
+        {
+            "fromId": "Bambu-PLA Basic-Bambu Green",
+            "retraction": "Long (18mm)",
+            "sampleId": 56,
+            "toId": 16,
+            "volume": 250
+        },
+        {
+            "fromId": 25,
+            "retraction": "Long (18mm)",
+            "sampleId": 57,
+            "toId": "Bambu-PLA Basic-Bambu Green",
+            "volume": 75
+        },
+        {
+            "fromId": "Bambu-PLA Basic-Bambu Green",
+            "retraction": "Long (18mm)",
+            "sampleId": 58,
+            "toId": 25,
+            "volume": 200
+        },
+        {
+            "fromId": 2,
+            "retraction": "Long (18mm)",
+            "sampleId": 59,
+            "toId": 25,
+            "volume": 250
+        },
+        {
+            "fromId": 25,
+            "retraction": "Long (18mm)",
+            "sampleId": 60,
+            "toId": 2,
+            "volume": 75
+        },
+        {
+            "fromId": 2,
+            "retraction": "Long (18mm)",
+            "sampleId": 61,
+            "toId": 16,
+            "volume": 300
+        },
+        {
+            "fromId": 16,
+            "retraction": "Long (18mm)",
+            "sampleId": 62,
+            "toId": 2,
+            "volume": 75
+        },
+        {
+            "fromId": 26,
+            "retraction": "Long (18mm)",
+            "sampleId": 63,
+            "toId": 27,
+            "volume": 75
+        },
+        {
+            "fromId": 27,
+            "retraction": "Long (18mm)",
+            "sampleId": 64,
+            "toId": 26,
+            "volume": 75
+        },
+        {
+            "fromId": 19,
+            "retraction": "Long (18mm)",
+            "sampleId": 65,
+            "toId": 26,
+            "volume": 125
+        },
+        {
+            "fromId": 26,
+            "retraction": "Long (18mm)",
+            "sampleId": 66,
+            "toId": 19,
+            "volume": 75
+        },
+        {
+            "fromId": 19,
+            "retraction": "Long (18mm)",
+            "sampleId": 67,
+            "toId": 27,
+            "volume": 75
+        },
+        {
+            "fromId": 27,
+            "retraction": "Long (18mm)",
+            "sampleId": 68,
+            "toId": 19,
+            "volume": 100
+        },
+        {
+            "fromId": "Anycubic-PLA Basic-Magenta",
+            "retraction": "Long (18mm)",
+            "sampleId": 69,
+            "toId": 15,
+            "volume": 75
+        },
+        {
+            "fromId": 15,
+            "retraction": "Long (18mm)",
+            "sampleId": 70,
+            "toId": "Anycubic-PLA Basic-Magenta",
+            "volume": 175
+        },
+        {
+            "fromId": 9,
+            "retraction": "Long (18mm)",
+            "sampleId": 71,
+            "toId": "Anycubic-PLA Basic-Magenta",
+            "volume": 75
+        },
+        {
+            "fromId": "Anycubic-PLA Basic-Magenta",
+            "retraction": "Long (18mm)",
+            "sampleId": 72,
+            "toId": 9,
+            "volume": 125
+        },
+        {
+            "fromId": "Anycubic-PLA Basic-White",
+            "retraction": "Long (18mm)",
+            "sampleId": 73,
+            "toId": "Anycubic-PLA Basic-Magenta",
+            "volume": 75
+        },
+        {
+            "fromId": "Anycubic-PLA Basic-Magenta",
+            "retraction": "Long (18mm)",
+            "sampleId": 74,
+            "toId": "Anycubic-PLA Basic-White",
+            "volume": 125
+        },
+        {
+            "fromId": 15,
+            "retraction": "Long (18mm)",
+            "sampleId": 75,
+            "toId": "Anycubic-PLA Basic-White",
+            "volume": 225
+        },
+        {
+            "fromId": "Anycubic-PLA Basic-White",
+            "retraction": "Long (18mm)",
+            "sampleId": 76,
+            "toId": 15,
+            "volume": 75
+        },
+        {
+            "fromId": "Anycubic-PLA Basic-White",
+            "retraction": "Long (18mm)",
+            "sampleId": 77,
+            "toId": 9,
+            "volume": 75
+        },
+        {
+            "fromId": 9,
+            "retraction": "Long (18mm)",
+            "sampleId": 78,
+            "toId": "Anycubic-PLA Basic-White",
+            "volume": 100
+        },
+        {
+            "fromId": 15,
+            "retraction": "Long (18mm)",
+            "sampleId": 79,
+            "toId": "Bambu-PLA Basic-Bambu Green",
+            "volume": 150
+        },
+        {
+            "fromId": "Bambu-PLA Basic-Bambu Green",
+            "retraction": "Long (18mm)",
+            "sampleId": 80,
+            "toId": 15,
+            "volume": 60
+        }
+    ],
+    "nextSampleId": 81
+}
