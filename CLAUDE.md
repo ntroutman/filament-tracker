@@ -15,8 +15,13 @@ Two processes, and they are not interchangeable:
 Vite proxies `/api` to `localhost:53721` (see `vite.config.js`), so the dev server
 is useless on its own — with the API down, the app loads but shows zero filaments.
 
-The API container is long-lived; it normally just stays up. Check it with
-`docker compose ps` before assuming the backend is the problem.
+The real, in-use instance lives on the home server (`homeassistant.local`,
+`~/apps/filament-tracker`, tailnet-only at https://filament.tail0c81bf.ts.net,
+deployed with `compose.tailscale.yml`; see README). Since 2026-12-05 the laptop
+container is no longer kept running and its `data/` is a stale copy. For dev,
+start it with `docker compose up -d` and check `docker compose ps` before
+assuming the backend is the problem. Never point dev at the home-server API:
+that is Nathaniel's live data.
 
 ### Always give Nathaniel the explicit URL when asking him to test
 

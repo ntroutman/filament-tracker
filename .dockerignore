@@ -6,3 +6,5 @@ data
 docs
 .claude
 **/node_modules
+tailscale
+.env

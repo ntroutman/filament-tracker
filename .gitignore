@@ -42,3 +42,6 @@ Thumbs.db
 # Card template is license-restricted; never commit
 *.openscad
 *.scad
+
+# Tailscale sidecar node state (keys); never commit
+tailscale/state/

@@ -1,0 +1,32 @@
+# Home-server deployment: the app is reachable only over Tailscale, at
+# https://${APP_NAME}.<your-tailnet>.ts.net. No host ports are published.
+#
+#   docker compose -f compose.tailscale.yml up -d --build
+#
+# Needs a .env next to this file with TS_AUTHKEY (and optionally APP_NAME),
+# and a filament-cards checkout as a sibling directory. See README.md.
+services:
+  ts:
+    image: tailscale/tailscale:stable
+    hostname: ${APP_NAME:-filament}
+    restart: unless-stopped
+    environment:
+      - TS_AUTHKEY=${TS_AUTHKEY}
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_SERVE_CONFIG=/config/serve.json
+    volumes:
+      - ./tailscale/state:/var/lib/tailscale
+      - ./tailscale/serve.json:/config/serve.json:ro
+
+  app:
+    build: .
+    # Share the sidecar's network namespace; serve.json proxies 443 -> 127.0.0.1:53721.
+    network_mode: service:ts
+    depends_on:
+      - ts
+    volumes:
+      - ./data:/app/data
+      - ../filament-cards:/app/card-template:ro
+    environment:
+      - CARD_TEMPLATE_PATH=/app/card-template/filament-card.openscad
+    restart: unless-stopped
