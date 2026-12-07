@@ -87,8 +87,31 @@ which needs a valid auth key and may come back as `filament-1`.
 
 ### Backups
 
-Back up `~/apps/filament-tracker/data/` (stop the `app` container for a
-clean copy), or save an **Export Data** JSON from the app.
+`data/` is not tracked in git. Backups are JSON snapshots on the orphan
+`data` branch of this repo. That branch shares no history with `main`;
+its own README explains how to restore. Note that the repo is public,
+so the snapshots are too.
+
+`scripts/backup-data.sh` reads `GET /api` and commits `filament-data.json`
+to a clone that has the `data` branch checked out. It pushes only when the
+data changed. It refuses to commit a snapshot with no filaments, so a
+broken or empty app never overwrites a good backup. On the server, that
+clone sits next to the app checkout. It needs push access, here via a
+deploy key:
+
+```bash
+cd ~/apps && git clone -b data --single-branch git@github.com:ntroutman/filament-tracker.git filament-data
+```
+
+A nightly cron entry runs it and logs to `~/apps/filament-backup.log`:
+
+```
+15 3 * * * $HOME/apps/filament-tracker/scripts/backup-data.sh >> $HOME/apps/filament-backup.log 2>&1
+```
+
+To restore, use **Import Data** in the app with
+`git show data:filament-data.json > filament-data.json`. Import Data reads
+the same `filaments`, `flushData` and `nextSampleId` keys that `/api` returns.
 
 ## Local development
 
