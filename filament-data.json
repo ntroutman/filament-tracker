@@ -877,7 +877,7 @@
                 }
             ],
             "stock": {
-                "open": null,
+                "open": "mostly-full",
                 "sealed": 0
             },
             "type": "PLA Basic"
@@ -943,7 +943,7 @@
                 }
             ],
             "stock": {
-                "open": null,
+                "open": "mostly-full",
                 "sealed": 0
             },
             "type": "PLA Basic"
