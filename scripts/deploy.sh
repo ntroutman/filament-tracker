@@ -32,9 +32,11 @@ if [[ -n "$dirty" ]]; then
   exit 1
 fi
 
-echo "==> Pushing main"
-git push -q origin main
+# Pin the commit before pushing: the beads pre-push hook can add a commit
+# mid-push, which would move HEAD past what actually reached GitHub.
 want="$(git rev-parse --short HEAD)"
+echo "==> Pushing main ($want)"
+git push -q origin "$want:refs/heads/main"
 
 echo "==> Backing up, pulling and rebuilding on $host"
 # A failed backup (say, the app is down) warns rather than blocks, since the
