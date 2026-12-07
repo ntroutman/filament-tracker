@@ -74,12 +74,31 @@ a file from **Export Data**.
 
 ### Updating
 
-The SPA is built into the image, so pulling new code changes nothing until you
-rebuild:
+From your laptop, on `main`:
+
+```bash
+scripts/deploy.sh
+```
+
+It refuses to run with uncommitted changes to tracked files, because the
+server builds from GitHub and would never see them. Otherwise it:
+
+1. Pushes `main`.
+2. Takes a backup snapshot.
+3. Pulls and rebuilds on the server.
+4. Checks that the server is on your commit and the app answers.
+
+It needs SSH access to the server; `DEPLOY_HOST` overrides
+`homeassistant.local`.
+
+To update by hand on the server instead:
 
 ```bash
 cd ~/apps/filament-tracker && git pull && docker compose -f compose.tailscale.yml up -d --build
 ```
+
+The SPA is built into the image, so a pull alone changes nothing until the
+rebuild.
 
 `data/` and `tailscale/state/` live on the host and survive rebuilds. Keep
 `tailscale/state/`: deleting it makes the sidecar register as a new node,

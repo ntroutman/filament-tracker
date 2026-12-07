@@ -23,6 +23,16 @@ start it with `docker compose up -d` and check `docker compose ps` before
 assuming the backend is the problem. Never point dev at the home-server API:
 that is Nathaniel's live data.
 
+**Deploying = `scripts/deploy.sh`**, and only when Nathaniel asks. The server
+builds from GitHub `main`, so uncommitted work never reaches it. On
+2026-12-07 a finished stock panel worked on the laptop (`./rebuild.sh` builds
+the working tree) but was missing on the server for exactly that reason.
+The script refuses to run on a dirty tree. Commit first, with his OK.
+
+`data/` is no longer tracked. Backups are JSON snapshots on the orphan `data`
+branch, written nightly by `scripts/backup-data.sh` on the server. Never
+commit to that branch from a feature workflow.
+
 ### Always give Nathaniel the explicit URL when asking him to test
 
 **Say `http://localhost:5174` every time.** His default habit is the Docker
